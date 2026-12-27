@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Kenduri LIVE overlay v2.4 -->
+<!-- Kenduri LIVE overlay v2.4.1 -->
 <html lang="ms">
 <head>
 <meta charset="utf-8">
@@ -168,6 +168,7 @@
   var Q = new URLSearchParams(location.search);
   var SESSION = cleanSession(Q.get("session") || "");
   var TEST = Q.has("test") && Q.get("test") !== "0";
+  var PANEL = Q.get("panel") !== "0";
   var BG = Q.get("bg") !== "0";
   var DEBUG = Q.has("debug");
   var ADD_ON_JOIN = Q.has("join");
@@ -1388,7 +1389,7 @@
     autoTimer = setTimeout(autoStep, rand(1300, 2600));
   }
   function startTest(){
-    var tp = $("testPanel"); tp.classList.remove("hidden");
+    var tp = $("testPanel"); if (PANEL) tp.classList.remove("hidden");
     tp.appendChild(el("div", "t", "🧪 MOD UJIAN · panel ini hanya muncul dalam mod ujian"));
     var btn = function(label, fn, cls){ var b = el("button", "btn " + (cls || "ghost"), label); b.onclick = fn; tp.appendChild(b); return b; };
     btn("+ Tetamu", sim.comment);
@@ -1406,7 +1407,7 @@
   restore();
   renderMood(); renderDoorQ(); updateCount();
   scheduleCat(true);
-  if (SESSION) connect(); else setConn("ok", "Mod ujian");
+  if (SESSION) connect(); else if (PANEL) setConn("ok", "Mod ujian"); else conn.style.display = "none";
   if (TEST) startTest();
   requestAnimationFrame(frame);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ lastFrame = 0; });
