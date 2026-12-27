@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Kenduri LIVE overlay v2.0 -->
+<!-- Kenduri LIVE overlay v2.0.1 -->
 <html lang="ms">
 <head>
 <meta charset="utf-8">
@@ -66,6 +66,7 @@
   #conn .d{display:inline-block;width:16px;height:16px;border-radius:50%;margin-right:8px;vertical-align:0;background:#f4c542;border:3px solid var(--out)}
   #conn.ok .d{background:#8fd255} #conn.off .d{background:#d9443a}
   #conn.dim{opacity:.35}
+  #sizeWarn{position:absolute;left:60px;top:20px;width:820px;background:#d9443a;color:#fff;border:5px solid #7a1f1a;border-radius:24px;box-shadow:0 5px 0 #7a1f1a;padding:8px 18px;font-weight:600;font-size:26px;line-height:1.3;z-index:45;text-align:center}
 
   /* butang (gaya .btn dalam game) */
   .btn{font-family:inherit;font-weight:700;font-size:26px;border-radius:26px;border:6px solid var(--teal2);background:var(--teal);color:#fff;box-shadow:0 8px 0 var(--teal2);padding:12px 22px;cursor:pointer;letter-spacing:.5px}
@@ -101,6 +102,7 @@
 <div id="stage">
   <canvas id="cv" width="1080" height="1920"></canvas>
 
+  <div id="sizeWarn" class="hidden"></div>
   <div id="conn"><span class="d"></span><span id="connText">Menyambung…</span></div>
 
   <div id="titleCard">
@@ -215,6 +217,18 @@
     var r = Math.max(1, Math.min(2, s * (window.devicePixelRatio || 1)));
     r = Math.round(r * 4) / 4;
     if (ctx && r !== RES) { RES = r; cv.width = Math.round(1080 * r); cv.height = Math.round(1920 * r); }
+    /* overlay dilukis penuh 1080x1920; kalau tetingkap sumber kecil, imej akhir tetap kecil
+       dan LIVE Studio besarkan semula (nampak pecah). Beri amaran supaya saiz sumber dibetulkan. */
+    var pw = Math.round(window.innerWidth * (window.devicePixelRatio || 1)), ph = Math.round(window.innerHeight * (window.devicePixelRatio || 1));
+    var sw = document.getElementById("sizeWarn");
+    if (sw) {
+      clearTimeout(fit.t);
+      if (pw < 1000 || ph < 1780) {
+        sw.textContent = "Saiz paparan overlay cuma " + pw + " × " + ph + " piksel, sebab itu nampak pecah. Dalam LIVE Studio, tetapkan saiz Link kepada 1080 × 1920.";
+        sw.classList.remove("hidden");
+        fit.t = setTimeout(function(){ sw.classList.add("hidden"); }, 25000);
+      } else sw.classList.add("hidden");
+    }
   }
   window.addEventListener("resize", fit); fit();
 
