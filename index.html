@@ -219,11 +219,11 @@
     if (ctx && r !== RES) { RES = r; cv.width = Math.round(1080 * r); cv.height = Math.round(1920 * r); }
     /* overlay dilukis penuh 1080x1920; kalau tetingkap sumber kecil, imej akhir tetap kecil
        dan LIVE Studio besarkan semula (nampak pecah). Beri amaran supaya saiz sumber dibetulkan. */
-    var pw = Math.round(window.innerWidth * (window.devicePixelRatio || 1)), ph = Math.round(window.innerHeight * (window.devicePixelRatio || 1));
+    var eff = s * (window.devicePixelRatio || 1), pw = Math.round(1080 * eff), ph = Math.round(1920 * eff);
     var sw = document.getElementById("sizeWarn");
     if (sw) {
       clearTimeout(fit.t);
-      if (pw < 1000 || ph < 1780) {
+      if (eff < .9) {
         sw.textContent = "Saiz paparan overlay cuma " + pw + " × " + ph + " piksel, sebab itu nampak pecah. Dalam LIVE Studio, tetapkan saiz Link kepada 1080 × 1920.";
         sw.classList.remove("hidden");
         fit.t = setTimeout(function(){ sw.classList.add("hidden"); }, 25000);
