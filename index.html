@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Kenduri LIVE overlay v2.1 -->
+<!-- Kenduri LIVE overlay v2.2 -->
 <html lang="ms">
 <head>
 <meta charset="utf-8">
@@ -19,43 +19,43 @@
   .hidden{display:none !important}
 
   /* kad tajuk (gaya .tbox + .logo dalam game) */
-  #titleCard{position:absolute;left:140px;top:180px;width:800px;height:106px;background:var(--box);border:6px solid var(--br);border-radius:36px;box-shadow:0 8px 0 var(--br);display:flex;align-items:center;justify-content:space-between;padding:0 34px 0 30px;z-index:5}
-  #titleCard::before,#titleCard::after{content:"";position:absolute;top:18px;width:20px;height:20px;border-radius:50%;background:#e0a940;border:4px solid #7a4f0a}
+  #titleCard{position:absolute;left:140px;top:172px;width:800px;height:84px;background:var(--box);border:6px solid var(--br);border-radius:36px;box-shadow:0 8px 0 var(--br);display:flex;align-items:center;justify-content:space-between;padding:0 34px 0 30px;z-index:5}
+  #titleCard::before,#titleCard::after{content:"";position:absolute;top:14px;width:16px;height:16px;border-radius:50%;background:#e0a940;border:4px solid #7a4f0a}
   #titleCard::before{left:18px} #titleCard::after{right:18px}
-  .logo{font-size:46px;font-weight:700;line-height:.95;color:var(--maroon);-webkit-text-stroke:4px var(--out);paint-order:stroke fill;letter-spacing:2px;margin:0 0 0 12px}
+  .logo{font-size:36px;font-weight:700;line-height:.95;color:var(--maroon);-webkit-text-stroke:4px var(--out);paint-order:stroke fill;letter-spacing:2px;margin:0 0 0 12px}
   .logo span{color:var(--gold);display:block}
-  .liveBtn{font-weight:700;font-size:28px;border-radius:26px;border:6px solid var(--teal2);background:var(--teal);color:#fff;box-shadow:0 8px 0 var(--teal2);padding:4px 20px;letter-spacing:.5px;white-space:nowrap}
+  .liveBtn{font-weight:700;font-size:25px;border-radius:24px;border:5px solid var(--teal2);background:var(--teal);color:#fff;box-shadow:0 6px 0 var(--teal2);padding:2px 18px;letter-spacing:.5px;white-space:nowrap}
   .liveBtn .dot{display:inline-block;width:16px;height:16px;border-radius:50%;background:#ff5a5a;border:3px solid #fff;margin-right:10px;vertical-align:1px;animation:blink 1.2s infinite}
   @keyframes blink{50%{opacity:.25}}
 
   /* pil HUD (gaya .pill dalam game) */
   .pill{position:absolute;background:var(--cream);border:6px solid var(--br);border-radius:28px;box-shadow:0 7px 0 var(--br);display:flex;align-items:center;justify-content:center;gap:12px;font-weight:600;font-size:30px;white-space:nowrap;color:var(--navy);padding:0 18px;z-index:5;overflow:hidden}
-  #guestPill{left:140px;top:304px;width:180px;height:72px}
-  #makPill{left:332px;top:304px;width:390px;height:72px}
-  .pill svg{flex:0 0 50px;width:50px;height:50px}
-  .mbar{flex:1;height:30px;border:5px solid var(--br);border-radius:18px;background:#efe3c4;overflow:hidden}
+  #guestPill{left:140px;top:270px;width:180px;height:60px}
+  #makPill{left:332px;top:270px;width:390px;height:60px}
+  .pill svg{flex:0 0 42px;width:42px;height:42px}
+  .mbar{flex:1;height:26px;border:5px solid var(--br);border-radius:18px;background:#efe3c4;overflow:hidden}
   .mbar div{height:100%;width:70%;background:var(--grass);transition:width .5s,background .5s}
   #makPct{font-weight:700;min-width:80px;text-align:right}
   #makPill.pop{animation:pop .45s}
-  #doorPill{left:734px;top:304px;width:206px;height:72px;font-size:25px;gap:8px;padding:0 12px}
+  #doorPill{left:734px;top:270px;width:206px;height:60px;font-size:25px;gap:8px;padding:0 12px}
   #doorPill.busy{background:#fde3a7}
   #doorPill .mini{width:40px;height:40px;border-radius:50%;border:4px solid var(--out);overflow:hidden;flex:none;background:#f2c79b}
   #doorPill .mini img{width:100%;height:100%;object-fit:cover;display:block}
   @keyframes pop{40%{transform:scale(1.05)}}
 
   /* petunjuk / toast (gaya #nextHint dalam game) */
-  #toast{position:absolute;left:540px;top:404px;transform:translateX(-50%);z-index:30;pointer-events:none}
+  #toast{position:absolute;left:540px;top:356px;transform:translateX(-50%);z-index:30;pointer-events:none}
   .toastIn{background:var(--teal);color:#fff;border:6px solid var(--teal2);border-radius:28px;box-shadow:0 7px 0 var(--teal2);padding:8px 26px;font-weight:600;font-size:31px;white-space:nowrap;animation:toast 3s forwards}
   .toastIn.bad{background:#d9443a;border-color:#7a1f1a;box-shadow:0 7px 0 #7a1f1a}
   @keyframes toast{0%{opacity:0;transform:translateY(-14px) scale(.7)}10%{opacity:1;transform:none}85%{opacity:1}100%{opacity:0;transform:translateY(-10px)}}
 
   /* kad menu (gaya #card dalam game) */
-  #menuCard{position:absolute;left:140px;top:1172px;width:800px;background:var(--card);border:7px solid var(--br);border-radius:38px;box-shadow:0 10px 0 var(--br);padding:14px;z-index:5}
-  #menuCard .inner{border:4px dashed #d9c08a;border-radius:26px;padding:10px 16px;text-align:center}
-  #menuCard h3{margin:0 0 8px;font-size:31px;font-weight:600;color:var(--ink)}
+  #menuCard{position:absolute;left:140px;top:1160px;width:800px;background:var(--card);border:6px solid var(--br);border-radius:32px;box-shadow:0 8px 0 var(--br);padding:9px;z-index:5}
+  #menuCard .inner{border:3px dashed #d9c08a;border-radius:22px;padding:6px 10px 8px;text-align:center}
+  #menuCard h3{margin:0 0 6px;font-size:25px;font-weight:600;color:var(--ink)}
   #menuCard h3 b{color:var(--maroon)}
-  .chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
-  .chip{font-size:24px;background:#fde3a7;color:#7a4f0a;border-radius:40px;padding:3px 16px;font-weight:600}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+  .chip{font-size:21px;background:#fde3a7;color:#7a4f0a;border-radius:40px;padding:2px 12px;font-weight:600}
   .chip.req{background:#d7ecc4;color:#2f5a14}
   .chip.cat{background:#fbd0d0;color:#8a2323}
   #menuCard.pulse{animation:pop .6s 2}
@@ -74,7 +74,7 @@
   .btn:active{transform:translateY(6px);box-shadow:0 2px 0 var(--br)}
 
   /* panel ujian & debug */
-  #testPanel{position:absolute;left:140px;top:1440px;width:800px;background:var(--box);border:7px solid var(--br);border-radius:38px;box-shadow:0 10px 0 var(--br);padding:18px;z-index:50;display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+  #testPanel{position:absolute;left:140px;top:1350px;width:800px;background:var(--box);border:7px solid var(--br);border-radius:38px;box-shadow:0 10px 0 var(--br);padding:18px;z-index:50;display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
   #testPanel .t{width:100%;text-align:center;font-weight:700;font-size:26px}
   #debug{position:absolute;right:10px;top:10px;width:520px;max-height:600px;overflow:hidden;background:rgba(0,0,0,.75);color:#cfc;font:16px/1.3 monospace;padding:8px;border-radius:8px;z-index:60;white-space:pre-wrap;word-break:break-all}
 
@@ -127,7 +127,7 @@
     <div class="chips">
       <span class="chip">🍛 nasi minyak</span><span class="chip">🥘 rendang</span><span class="chip">🍗 ayam</span><span class="chip">🍡 kuih</span><span class="chip">🧋 teh tarik</span>
       <span class="chip req">💧 !air</span><span class="chip req">🧻 !tisu</span><span class="chip req">🥄 !sudu</span><span class="chip req">🍚 !tambah</span>
-      <span class="chip cat">🐈 Kucing? taip halau</span>
+      <span class="chip cat">🐈 halau</span>
     </div>
   </div></div>
 
@@ -238,7 +238,7 @@
      supaya rupa overlay sama dengan game. */
   var W = 1080, H = 1920, TW = 64, TH = 32, OUT = "#3b2414";
   var GW = 11, GH = 11;
-  var cam = {s:2.2, ox:550, oy:480};
+  var cam = {s:1.95, ox:540, oy:470};
   var perfNow = 0;
   var T = {g1:'#8fd255',g2:'#84c74c',y1:'#ead7a6',y2:'#e4cf9b',s1:'#b39257',s2:'#9c7d45',pa:'#e8d29a'};
 
@@ -493,11 +493,12 @@
     m4persp(R3.proj,fov,asp,.5,200);m4look(R3.view,e,R3.tgt,[0,1,0]);m4mul(R3.vp,R3.proj,R3.view);
   }
   function r3proj(x,y,z){var m=R3.vp;var X=m[0]*x+m[4]*y+m[8]*z+m[12],Yv=m[1]*x+m[5]*y+m[9]*z+m[13],Wv=m[3]*x+m[7]*y+m[11]*z+m[15];var w=Math.max(.05,Wv);return [(X/w*.5+.5)*W,(.5-Yv/w*.5)*H];}
-  var FIT = {x0:-70, x1:1150, y0:405, y1:1215};
-  var AIM = {zoom:1.3, i:5.6, j:5.6, x:540, y:805};
+  var FIT = {x0:30, x1:1050, y0:352, y1:1136};
+  
   function r3Fit(){
     var cx=GW/2,cz=GH/2,dist=22;
-    var pts=[[0,0,0],[GW,0,0],[0,0,GH],[GW,0,GH],[1.5,76/PXU,1.5]];
+    /* seluruh tapak yang ada isi: bumbung rumah, bucu khemah, laluan depan dan pintu masuk */
+    var cz0=78/PXU,pts=[[1.5,82/PXU,1.5],[0,0,0],[3,0,8],[5,0,10],[8,0,3],[10,0,5],[3,cz0,8],[5,cz0,10],[8,cz0,3],[10,cz0,5],[GW,0,GH],[9.15,1.45,10],[10,1.45,9.15],[4.6,0,.35],[4.9,26/PXU,.65]];
     var bb=function(cx,cz,dist){r3SetCam(cx,cz,dist);var x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
       pts.forEach(function(p){var q=r3proj(p[0],p[1],p[2]);x0=Math.min(x0,q[0]);x1=Math.max(x1,q[0]);y0=Math.min(y0,q[1]);y1=Math.max(y1,q[1]);});
       return {cx:(x0+x1)/2,cy:(y0+y1)/2,w:x1-x0,h:y1-y0};};
@@ -509,13 +510,6 @@
       var a11=(b1.cx-b0.cx)/.5,a21=(b1.cy-b0.cy)/.5,a12=(b2.cx-b0.cx)/.5,a22=(b2.cy-b0.cy)/.5,det=a11*a22-a12*a21;
       if(!det)break;var ex=wx-b0.cx,ey=wy-b0.cy;
       cx+=(a22*ex-a12*ey)/det;cz+=(-a21*ex+a11*ey)/det;
-    }
-    /* zum ke tengah kandungan (dapur, laluan, meja) supaya orang nampak besar */
-    dist/=AIM.zoom;
-    for(var it2=0;it2<20;it2++){
-      r3SetCam(cx,cz,dist);var q0=r3proj(AIM.i,0,AIM.j);r3SetCam(cx+.5,cz,dist);var q1=r3proj(AIM.i,0,AIM.j);r3SetCam(cx,cz+.5,dist);var q2=r3proj(AIM.i,0,AIM.j);
-      var c11=(q1[0]-q0[0])/.5,c21=(q1[1]-q0[1])/.5,c12=(q2[0]-q0[0])/.5,c22=(q2[1]-q0[1])/.5,dt=c11*c22-c12*c21;if(!dt)break;
-      var fx=AIM.x-q0[0],fy=AIM.y-q0[1];cx+=(c22*fx-c12*fy)/dt;cz+=(-c21*fx+c11*fy)/dt;
     }
     r3SetCam(cx,cz,dist);
     var a=r3proj(cx,0,cz),b=r3proj(cx+Math.cos(R3.az),0,cz-Math.sin(R3.az));R3.unitPx=Math.max(8,Math.hypot(a[0]-b[0],a[1]-b[1]));
