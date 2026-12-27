@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Kenduri LIVE overlay v1.2 -->
+<!-- Kenduri LIVE overlay v1.3 -->
 <html lang="ms">
 <head>
 <meta charset="utf-8">
@@ -45,54 +45,104 @@
   #seatCount{font-weight:600;font-size:26px}
   @keyframes blink{50%{opacity:.25}}
 
+  /* ---------- mood mak pengantin & barisan pintu ---------- */
+  #mood{position:absolute;left:60px;top:324px;width:540px;height:56px;background:var(--cream);border:5px solid var(--line);border-radius:999px;box-shadow:0 5px 0 var(--line);overflow:hidden}
+  #moodFill{position:absolute;left:0;top:0;bottom:0;width:70%;background:linear-gradient(90deg,#f39a3d,var(--gold),#7cc34f);transition:width .6s cubic-bezier(.3,1.4,.5,1)}
+  #moodText{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:24px;text-shadow:0 2px 0 rgba(255,255,255,.7);white-space:nowrap}
+  #moodFace{font-size:30px}
+  #mood.pop{animation:pop .45s}
+  #doorQ{position:absolute;left:616px;top:324px;width:264px;height:56px;background:var(--cream);border:5px solid var(--line);border-radius:999px;box-shadow:0 5px 0 var(--line);display:flex;align-items:center;justify-content:center;gap:6px;font-weight:700;font-size:22px;white-space:nowrap;overflow:hidden;padding:0 10px}
+  #doorQ .mini{width:34px;height:34px;border-radius:50%;border:3px solid var(--line);overflow:hidden;display:flex;align-items:center;justify-content:center;color:#fff;font-size:18px;flex:none}
+  #doorQ .mini img{width:100%;height:100%;object-fit:cover}
+  #doorQ.busy{background:var(--cream2)}
+  @keyframes pop{40%{transform:scale(1.05)}}
+
   /* ---------- halaman & khemah ---------- */
-  #yard{position:absolute;left:40px;top:352px;width:860px;height:862px;border:6px solid var(--line);border-radius:26px;
+  #yard{position:absolute;left:40px;top:412px;width:860px;height:858px;border:6px solid var(--line);border-radius:26px;
     background-color:var(--soil);
     background-image:conic-gradient(var(--soil2) 25%,transparent 0 50%,var(--soil2) 0 75%,transparent 0);
     background-size:110px 110px;box-shadow:0 8px 0 rgba(74,47,23,.55)}
-  #tent{position:absolute;left:28px;top:330px;width:884px;height:104px;z-index:3;pointer-events:none}
-  .pole{position:absolute;top:412px;width:18px;height:800px;background:#a77b3c;border:5px solid var(--line);border-radius:8px;z-index:1}
+  #tent{position:absolute;left:28px;top:392px;width:884px;height:104px;z-index:3;pointer-events:none}
+  .pole{position:absolute;top:470px;width:18px;height:796px;background:#a77b3c;border:5px solid var(--line);border-radius:8px;z-index:1}
   #poleL{left:58px} #poleR{left:864px}
 
+  /* ---------- pintu masuk & meja hidang ---------- */
+  #gate{position:absolute;left:52px;top:486px;width:96px;height:100px;z-index:2;pointer-events:none}
+  #gate .pl{position:absolute;bottom:0;width:16px;height:84px;background:var(--gold);border:4px solid var(--line);border-radius:6px}
+  #gate .pl.l{left:2px} #gate .pl.r{right:2px}
+  #gate .sign{position:absolute;left:-6px;right:-6px;top:0;height:30px;background:var(--maroon);color:var(--gold);border:4px solid var(--line);border-radius:10px;font-weight:700;font-size:17px;display:flex;align-items:center;justify-content:center}
+  #buffet{position:absolute;left:610px;top:500px;width:270px;height:78px;z-index:2}
+  #buffet .top{position:absolute;left:0;right:0;top:0;height:46px;background:#fff;border:5px solid var(--line);border-radius:12px;display:flex;align-items:center;justify-content:space-around;font-size:34px;line-height:1;padding:0 6px}
+  #buffet .skirt{position:absolute;left:4px;right:4px;top:40px;height:36px;background:var(--maroon);border:5px solid var(--line);border-top:0;border-radius:0 0 10px 10px}
+  #buffet .lbl{position:absolute;left:0;right:0;top:44px;text-align:center;color:var(--gold);font-weight:700;font-size:18px}
+  #buffet .dish.gone{opacity:.15}
+
   /* ---------- baris meja ---------- */
-  #rows{position:absolute;left:70px;top:495px;width:820px;height:700px;z-index:2}
-  .row{position:absolute;left:0;width:820px;height:230px}
-  .table{position:absolute;left:-6px;right:-6px;top:150px;height:70px;background:#fff;border:6px solid var(--line);border-radius:16px;box-shadow:0 7px 0 var(--line);z-index:3}
+  #rows{position:absolute;left:70px;top:640px;width:820px;height:620px;z-index:2}
+  .row{position:absolute;left:0;width:820px;height:205px}
+  .table{position:absolute;left:-6px;right:-6px;top:130px;height:58px;background:#fff;border:6px solid var(--line);border-radius:16px;box-shadow:0 7px 0 var(--line);z-index:3}
   .table::after{content:"";position:absolute;left:-6px;right:-6px;bottom:-18px;height:16px;background:radial-gradient(circle at 22px -4px,#fff 15px,var(--line) 16px 20px,transparent 21px) repeat-x;background-size:44px 16px}
-  .seat{position:absolute;top:0;width:205px;height:230px}
-  .chair{position:absolute;left:62px;top:28px;width:80px;height:118px;background:var(--maroon);border:5px solid var(--line);border-radius:18px 18px 8px 8px;opacity:.55}
-  .chair::after{content:"";position:absolute;left:12px;right:12px;top:12px;height:20px;background:var(--gold);border-radius:8px;opacity:.8}
-  .emptyLabel{position:absolute;left:0;right:0;top:58px;text-align:center;font-size:22px;font-weight:600;color:#fff;opacity:.85;text-shadow:0 2px 0 var(--line)}
-  .seat.filled .chair{opacity:1} .seat.filled .emptyLabel{display:none}
-  .guest{position:absolute;left:0;top:0;width:205px;height:150px;z-index:2}
-  .ava{position:absolute;left:46px;top:0;width:112px;height:112px;border-radius:50%;border:6px solid var(--line);background:#fff;overflow:hidden;box-shadow:0 5px 0 var(--line);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:54px;color:#fff}
+  .seat{position:absolute;top:0;width:205px;height:205px}
+  .chair{position:absolute;left:64px;top:20px;width:76px;height:104px;background:var(--maroon);border:5px solid var(--line);border-radius:18px 18px 8px 8px;opacity:.55}
+  .chair::after{content:"";position:absolute;left:12px;right:12px;top:12px;height:18px;background:var(--gold);border-radius:8px;opacity:.8}
+  .emptyLabel{position:absolute;left:0;right:0;top:48px;text-align:center;font-size:22px;font-weight:600;color:#fff;opacity:.85;text-shadow:0 2px 0 var(--line)}
+  .seat.filled .chair,.seat.reserved .chair{opacity:1}
+  .seat.filled .emptyLabel,.seat.reserved .emptyLabel{display:none}
+  .guest{position:absolute;left:0;top:0;width:205px;height:130px;z-index:2}
+  .ava{position:absolute;left:54px;top:0;width:96px;height:96px;border-radius:50%;border:6px solid var(--line);background:#fff;overflow:hidden;box-shadow:0 5px 0 var(--line);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:46px;color:#fff}
   .ava img{width:100%;height:100%;object-fit:cover;display:block}
-  .gname{position:absolute;left:4px;right:4px;top:112px;margin:0 auto;width:max-content;max-width:197px;background:var(--cream);border:4px solid var(--line);border-radius:999px;padding:0 12px;font-weight:600;font-size:24px;line-height:30px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;z-index:4}
-  .guest.enter{animation:enter .7s cubic-bezier(.3,1.5,.5,1)}
+  .gname{position:absolute;left:4px;right:4px;top:94px;margin:0 auto;width:max-content;max-width:197px;background:var(--cream);border:4px solid var(--line);border-radius:999px;padding:0 12px;font-weight:600;font-size:22px;line-height:28px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;z-index:4}
+  .guest.enter{animation:sitdown .5s cubic-bezier(.3,1.5,.5,1)}
   .guest.leave{animation:leave .6s forwards}
   .guest.chomp .ava{animation:chomp .45s 2}
-  @keyframes enter{0%{transform:translateX(-140px) scale(.4);opacity:0}100%{transform:none;opacity:1}}
+  @keyframes sitdown{0%{transform:translateY(-30px) scale(.7);opacity:.3}100%{transform:none;opacity:1}}
   @keyframes leave{0%{opacity:1}100%{transform:translateY(-60px) scale(.5);opacity:0}}
   @keyframes chomp{50%{transform:scale(1.08,.92)}}
-  .bubble{position:absolute;transform:translateX(-50%);background:var(--cream);border:4px solid var(--line);border-radius:18px;padding:2px 14px;font-weight:600;font-size:24px;white-space:nowrap;max-width:330px;overflow:hidden;text-overflow:ellipsis;z-index:9;animation:bubble 3.2s forwards;pointer-events:none}
+  .plate{position:absolute;top:132px;width:120px;height:52px;z-index:4}
+  .plate::before{content:"";position:absolute;left:8px;right:8px;bottom:4px;height:28px;border-radius:50%;background:#f4f4f4;border:4px solid var(--line)}
+  .foods{position:absolute;left:0;right:0;bottom:10px;display:flex;justify-content:center;align-items:flex-end}
+  .food{font-size:40px;line-height:1;filter:drop-shadow(0 3px 0 rgba(74,47,23,.55));margin:0 -4px}
+  .food.drop{animation:drop .6s cubic-bezier(.3,1.6,.5,1)}
+  .food.dirty{opacity:.6;filter:grayscale(.7)}
+  @keyframes drop{0%{transform:translateY(-90px) scale(.3);opacity:0}100%{transform:none;opacity:1}}
+
+  /* ---------- belon kata-kata & permintaan ---------- */
+  #bubbles{position:absolute;left:0;top:0;width:1080px;height:1920px;z-index:15;pointer-events:none}
+  .bubble{position:absolute;transform:translateX(-50%);background:var(--cream);border:4px solid var(--line);border-radius:18px;padding:2px 14px;font-weight:600;font-size:23px;white-space:nowrap;max-width:330px;overflow:hidden;text-overflow:ellipsis;z-index:9;animation:bubble 3.2s forwards;pointer-events:none}
   .bubble::after{content:"";position:absolute;left:50%;bottom:-12px;margin-left:-9px;border:9px solid transparent;border-top-color:var(--line);border-bottom:0}
   @keyframes bubble{0%{opacity:0;transform:translate(-50%,10px) scale(.7)}10%{opacity:1;transform:translate(-50%,0) scale(1)}85%{opacity:1}100%{opacity:0;transform:translate(-50%,-10px)}}
-  .plate{position:absolute;top:156px;width:120px;height:56px;z-index:4}
-  .plate::before{content:"";position:absolute;left:8px;right:8px;bottom:4px;height:30px;border-radius:50%;background:#f4f4f4;border:4px solid var(--line)}
-  .foods{position:absolute;left:0;right:0;bottom:12px;display:flex;justify-content:center;align-items:flex-end;gap:0}
-  .food{font-size:44px;line-height:1;filter:drop-shadow(0 3px 0 rgba(74,47,23,.55));margin:0 -4px}
-  .food.drop{animation:drop .6s cubic-bezier(.3,1.6,.5,1)}
-  @keyframes drop{0%{transform:translateY(-120px) scale(.3);opacity:0}100%{transform:none;opacity:1}}
-  .steam{position:absolute;left:50%;bottom:44px;font-size:28px;opacity:0;animation:steam 1.6s ease-out forwards;pointer-events:none}
-  @keyframes steam{0%{opacity:0;transform:translate(-50%,0)}30%{opacity:.9}100%{opacity:0;transform:translate(-50%,-70px)}}
+  .req{position:absolute;background:var(--maroon);color:#fff;border:4px solid var(--line);border-radius:16px;padding:0 8px;font-size:28px;line-height:40px;height:46px;white-space:nowrap;z-index:10;animation:reqpulse 1s ease-in-out infinite;box-shadow:0 4px 0 var(--line)}
+  .req b{font-size:22px;color:var(--gold);margin-left:2px}
+  @keyframes reqpulse{50%{transform:scale(1.08)}}
 
-  /* ---------- papan menu ---------- */
-  #menuStrip{position:absolute;left:60px;top:1232px;width:820px;min-height:62px;background:var(--maroon);color:#fff;border:6px solid var(--line);border-radius:20px;box-shadow:0 6px 0 var(--line);font-weight:600;font-size:27px;display:flex;align-items:center;justify-content:center;text-align:center;padding:4px 16px;z-index:5}
+  /* ---------- orang berjalan, pelayan, kucing ---------- */
+  #walkers{position:absolute;left:0;top:0;width:1080px;height:1920px;z-index:8;pointer-events:none}
+  .walker{position:absolute;width:84px;height:110px;margin-left:-42px;margin-top:-40px}
+  .walker .wava{position:absolute;left:8px;top:0;width:68px;height:68px;border-radius:50%;border:5px solid var(--line);background:#fff;overflow:hidden;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:32px;box-shadow:0 4px 0 var(--line)}
+  .walker .wava img{width:100%;height:100%;object-fit:cover}
+  .walker .wname{position:absolute;left:50%;top:66px;transform:translateX(-50%);max-width:150px;background:var(--cream);border:3px solid var(--line);border-radius:999px;padding:0 8px;font-weight:600;font-size:17px;line-height:22px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .walker .carry{position:absolute;right:-14px;top:30px;font-size:34px;filter:drop-shadow(0 3px 0 rgba(74,47,23,.5))}
+  .walker.moving .wava{animation:hop .36s ease-in-out infinite}
+  @keyframes hop{50%{transform:translateY(-8px)}}
+  #waiter{position:absolute;width:90px;height:100px;margin-left:-45px;margin-top:-50px;z-index:12;pointer-events:none}
+  #waiter .body{position:absolute;left:10px;top:4px;width:70px;height:70px;border-radius:50%;border:5px solid var(--line);background:var(--teal);display:flex;align-items:center;justify-content:center;font-size:40px;box-shadow:0 4px 0 var(--line)}
+  #waiter .tag{position:absolute;left:50%;top:70px;transform:translateX(-50%);background:var(--teal);color:#fff;border:3px solid var(--line);border-radius:999px;padding:0 8px;font-weight:700;font-size:15px;line-height:20px;white-space:nowrap}
+  #waiter .tray{position:absolute;right:-12px;top:-8px;font-size:32px}
+  #waiter.moving .body{animation:hop .3s ease-in-out infinite}
+  #cat{position:absolute;width:120px;height:110px;margin-left:-60px;margin-top:-55px;z-index:13;pointer-events:none}
+  #cat .c{position:absolute;left:20px;top:26px;font-size:72px;line-height:1;filter:drop-shadow(0 4px 0 rgba(74,47,23,.5))}
+  #cat .c.flip{transform:scaleX(-1)}
+  #cat .lbl{position:absolute;left:50%;top:-16px;transform:translateX(-50%);background:var(--maroon);color:#fff;border:4px solid var(--line);border-radius:14px;padding:0 10px;font-weight:700;font-size:21px;line-height:30px;white-space:nowrap;animation:reqpulse .8s ease-in-out infinite}
+  #cat .loot{position:absolute;left:-6px;top:30px;font-size:38px}
+  #cat.moving .c{animation:hop .3s ease-in-out infinite}
+
+  /* ---------- papan menu & toast ---------- */
+  #menuStrip{position:absolute;left:60px;top:1292px;width:820px;background:var(--maroon);color:#fff;border:6px solid var(--line);border-radius:20px;box-shadow:0 6px 0 var(--line);font-weight:600;font-size:25px;line-height:1.35;text-align:center;padding:8px 16px;z-index:5}
   #menuStrip b{color:var(--gold)}
-  #menuStrip.pulse{animation:barPop .6s 2}
-  @keyframes barPop{30%{transform:scale(1.06)}}
-  #bubbles{position:absolute;left:0;top:0;width:1080px;height:1920px;z-index:15;pointer-events:none}
-
+  #menuStrip.pulse{animation:pop .6s 2}
+  #toast{position:absolute;left:540px;top:596px;transform:translateX(-50%);z-index:30;pointer-events:none}
+  .toastIn{background:var(--cream);border:5px solid var(--line);border-radius:22px;box-shadow:0 6px 0 var(--line);padding:6px 22px;font-weight:700;font-size:28px;white-space:nowrap;animation:toast 3s forwards}
+  @keyframes toast{0%{opacity:0;transform:translateY(-14px) scale(.7)}10%{opacity:1;transform:none}85%{opacity:1}100%{opacity:0;transform:translateY(-10px)}}
 
   /* ---------- status sambungan ---------- */
   #conn{position:absolute;left:60px;top:120px;background:rgba(253,248,236,.95);border:4px solid var(--line);border-radius:999px;padding:2px 16px;font-weight:600;font-size:22px;z-index:40;transition:opacity 1s}
@@ -101,7 +151,7 @@
   #conn.dim{opacity:.35}
 
   /* ---------- panel ujian & debug ---------- */
-  #testPanel{position:absolute;left:60px;top:1324px;width:820px;background:rgba(253,248,236,.97);border:6px solid var(--line);border-radius:22px;padding:14px;z-index:50;display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+  #testPanel{position:absolute;left:60px;top:1420px;width:820px;background:rgba(253,248,236,.97);border:6px solid var(--line);border-radius:22px;padding:14px;z-index:50;display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
   #testPanel .t{width:100%;text-align:center;font-weight:700;font-size:26px}
   #testPanel button,.setup button{font-family:inherit;font-weight:700;font-size:24px;background:var(--gold);color:var(--line);border:4px solid var(--line);border-radius:16px;padding:8px 16px;box-shadow:0 5px 0 var(--line);cursor:pointer}
   #testPanel button:active,.setup button:active{transform:translateY(4px);box-shadow:0 1px 0 var(--line)}
@@ -136,6 +186,9 @@
     </div>
   </div>
 
+  <div id="mood"><div id="moodFill"></div><div id="moodText"><span id="moodFace">🙂</span><span id="moodLabel">Mak Pengantin 70%</span></div></div>
+  <div id="doorQ"><span>🚪 Pintu terbuka</span></div>
+
   <div id="yard"></div>
   <div class="pole" id="poleL"></div>
   <div class="pole" id="poleR"></div>
@@ -144,11 +197,21 @@
     <g id="scallops"></g>
     <text x="442" y="38" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="30" fill="#f2c33f" stroke="#4a2f17" stroke-width="5" paint-order="stroke">✿ SELAMAT DATANG KE MAJLIS KAMI ✿</text>
   </svg>
+  <div id="gate"><div class="sign">MASUK</div><div class="pl l"></div><div class="pl r"></div></div>
+  <div id="buffet">
+    <div class="top"><span class="dish">🍛</span><span class="dish">🥘</span><span class="dish">🍗</span><span class="dish">🥗</span><span class="dish">🍡</span></div>
+    <div class="skirt"></div>
+    <div class="lbl">MEJA HIDANG</div>
+  </div>
   <div id="rows"></div>
 
-  <div id="menuStrip"><span>Taip <b>!order</b> + menu: 🍛 nasi minyak · 🥘 rendang · 🧋 teh tarik · 🍡 kuih · 🍗 ayam</span></div>
+  <div id="menuStrip">Taip <b>!order</b> + menu: 🍛 nasi minyak · 🥘 rendang · 🍗 ayam · 🍡 kuih · 🧋 teh tarik<br>Minta: <b>!air</b> · <b>!tisu</b> · <b>!sudu</b> · <b>!ais</b> · <b>!tambah</b> · Kucing datang? Taip <b>halau</b></div>
 
+  <div id="walkers"></div>
+  <div id="waiter"><div class="body">🧑‍🍳</div><div class="tag">Pelayan</div><div class="tray"></div></div>
+  <div id="cat" class="hidden"><div class="lbl">Taip halau!</div><div class="c">🐈</div><div class="loot"></div></div>
   <div id="bubbles"></div>
+  <div id="toast"></div>
   <div id="testPanel" class="hidden"></div>
   <div id="debug" class="hidden"></div>
 </div>
@@ -193,7 +256,6 @@
   var $ = function(id){ return document.getElementById(id); };
   var stage = $("stage");
 
-  function clampInt(v, lo, hi, def){ var n = parseInt(v, 10); if (!isFinite(n)) return def; return Math.max(lo, Math.min(hi, n)); }
   function cleanSession(s){
     s = String(s || "").trim();
     var m = s.match(/[?&#]session=([^&#\s]+)/i);
@@ -245,10 +307,10 @@
     sc.innerHTML = html;
     if (!BG) return;
     var d = $("decor"), parts = "";
-    [[-60,60,420,160],[620,1500,500,180],[-80,1650,420,150],[700,40,380,140]].forEach(function(p){
+    [[-60,60,420,160],[620,1600,500,180],[-80,1700,420,150],[700,40,380,140]].forEach(function(p){
       parts += '<div class="patch" style="left:' + p[0] + 'px;top:' + p[1] + 'px;width:' + p[2] + 'px;height:' + p[3] + 'px"></div>';
     });
-    [[-40,230],[930,180],[920,560],[-70,900],[930,1020],[-50,1330],[940,1420],[60,1700],[800,1730]].forEach(function(p){
+    [[930,180],[-70,900],[930,1020],[-50,1330],[940,1420],[60,1740],[800,1760]].forEach(function(p){
       parts += '<div class="tree" style="left:' + p[0] + 'px;top:' + p[1] + 'px">' +
         '<div class="trunk"></div>' +
         '<div class="leaf" style="left:0;top:40px;width:80px;height:80px"></div>' +
@@ -259,16 +321,16 @@
     d.innerHTML = parts;
   })();
 
-  /* ================= MENU ================= */
+  /* ================= MENU & PERMINTAAN ================= */
   var DISHES = [
     {e:"🍛", n:"Nasi Minyak", k:["nasi minyak","nasi hujan panas","nasi tomato","nasi beriani","beriani","nasi"]},
     {e:"🥘", n:"Rendang", k:["rendang","rendang daging","daging"]},
-    {e:"🍗", n:"Ayam Masak Merah", k:["ayam masak merah","masak merah","ayam goreng","ayam"]},
+    {e:"🍗", n:"Ayam Masak Merah", k:["ayam masak merah","masak merah","ayam goreng","ayam","ayam pansuh","pansuh"]},
     {e:"🍲", n:"Dalca", k:["dalca","dal"]},
-    {e:"🍲", n:"Gulai Kawah", k:["gulai kawah","gulai","kari","kurma"]},
+    {e:"🍲", n:"Gulai Kawah", k:["gulai kawah","gulai","kari","kurma","kambing"]},
     {e:"🥗", n:"Acar Timun", k:["acar","jelatah","salad"]},
     {e:"🥚", n:"Telur Rebus", k:["telur","telor"]},
-    {e:"🐟", n:"Ikan Asam Pedas", k:["asam pedas","ikan"]},
+    {e:"🐟", n:"Ikan Asam Pedas", k:["asam pedas","ikan","tenggiri"]},
     {e:"🌶️", n:"Sambal Belacan", k:["sambal","belacan"]},
     {e:"🍢", n:"Satay", k:["satay","sate"]},
     {e:"🍜", n:"Mee Rebus", k:["mee rebus","mee","mi","laksa"]},
@@ -283,17 +345,42 @@
     {e:"🍉", n:"Tembikai", k:["tembikai","buah","watermelon"]},
     {e:"🧋", n:"Teh Tarik", k:["teh tarik","teh","tea"]},
     {e:"☕", n:"Kopi O", k:["kopi o","kopi","coffee"]},
-    {e:"🥤", n:"Air Sirap Bandung", k:["sirap bandung","air sirap","air bandung","sirap","bandung","air"]}
+    {e:"🥤", n:"Air Sirap Bandung", k:["sirap bandung","air sirap","air bandung","sirap","bandung"]}
+  ];
+  var REQUESTS = [
+    {e:"💧", n:"Air kosong", k:["air kosong","air suam","air","minum","water"]},
+    {e:"🧊", n:"Ais", k:["ais","ice"]},
+    {e:"🧻", n:"Tisu", k:["tisu","tissue","tisue"]},
+    {e:"🥄", n:"Sudu", k:["sudu","garpu","spoon","sudu garpu"]},
+    {e:"🍽️", n:"Pinggan", k:["pinggan","piring","plate"]},
+    {e:"🍚", n:"Tambah nasi", k:["tambah nasi","nasi tambah","tambah","refill"]},
+    {e:"🥡", n:"Tapau", k:["tapau","bungkus","takeaway"]},
+    {e:"💨", n:"Kipas", k:["kipas","panas"]},
+    {e:"🦷", n:"Cucuk gigi", k:["cucuk gigi","pencungkil gigi","toothpick"]},
+    {e:"🚰", n:"Basuh tangan", k:["basuh tangan","cuci tangan"]},
+    {e:"🌶️", n:"Sambal lebih", k:["sambal lebih","lebih sambal"]}
   ];
   var DEFAULT_DISH = DISHES[0];
-  var KEYS = [];
-  DISHES.forEach(function(d){ d.k.forEach(function(k){ KEYS.push({k:k, d:d}); }); });
-  KEYS.sort(function(a, b){ return b.k.length - a.k.length; });
+  function keyList(list){
+    var out = [];
+    list.forEach(function(d){ d.k.forEach(function(k){ out.push({k:k, d:d}); }); });
+    out.sort(function(a, b){ return b.k.length - a.k.length; });
+    return out;
+  }
+  var DKEYS = keyList(DISHES), RKEYS = keyList(REQUESTS);
 
   function norm(s){ return " " + String(s).toLowerCase().replace(/[^a-z0-9\u00C0-\u024F]+/g, " ").replace(/\s+/g, " ").trim() + " "; }
-  function findDish(text){
+  function matchIn(keys, text){
     var t = norm(text);
-    for (var i = 0; i < KEYS.length; i++) if (t.indexOf(" " + KEYS[i].k + " ") !== -1) return KEYS[i].d;
+    for (var i = 0; i < keys.length; i++) if (t.indexOf(" " + keys[i].k + " ") !== -1) return {d:keys[i].d, len:keys[i].k.length};
+    return null;
+  }
+  function findIn(keys, text){ var m = matchIn(keys, text); return m ? m.d : null; }
+  /* pilih permintaan atau hidangan yang padan paling panjang */
+  function findAny(text){
+    var r = matchIn(RKEYS, text), d = matchIn(DKEYS, text);
+    if (r && (!d || r.len >= d.len)) return {item:r.d, dish:false};
+    if (d) return {item:d.d, dish:true};
     return null;
   }
 
@@ -316,20 +403,58 @@
   function el(tag, cls, txt){ var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
   function rand(a, b){ return a + Math.random() * (b - a); }
   function pick(a){ return a[Math.floor(Math.random() * a.length)]; }
+  function initial(name){ return (name.replace(/^[^A-Za-z0-9]+/, "").charAt(0) || "?").toUpperCase(); }
 
-  /* ================= TEMPAT DUDUK ================= */
-  var ROW_TOP = 495, ROW_H = 228;
+  function fillAvatar(box, g){
+    var fallback = function(){ box.innerHTML = ""; box.style.background = colorFor(g.name); box.textContent = initial(g.name); };
+    if (g.img) {
+      var im = new Image();
+      im.referrerPolicy = "no-referrer";
+      im.alt = "";
+      im.onerror = fallback;
+      im.src = g.img;
+      box.appendChild(im);
+    } else fallback();
+    return box;
+  }
+
+  /* gerak sesuatu ke (x,y) dalam piksel pentas, panggil cb bila sampai */
+  function moveTo(node, x, y, speed, cb){
+    var cx = parseFloat(node.style.left) || 0, cy = parseFloat(node.style.top) || 0;
+    var dist = Math.sqrt((x - cx) * (x - cx) + (y - cy) * (y - cy));
+    var ms = Math.max(120, dist / speed);
+    node._tok = (node._tok || 0) + 1;
+    var tok = node._tok;
+    node.style.transition = "left " + ms + "ms linear, top " + ms + "ms linear";
+    void node.offsetWidth;
+    node.style.left = x + "px"; node.style.top = y + "px";
+    node.classList.add("moving");
+    setTimeout(function(){
+      if (node._tok !== tok) return;
+      node.classList.remove("moving");
+      if (cb) cb();
+    }, ms + 20);
+  }
+  function place(node, x, y){ node._tok = (node._tok || 0) + 1; node.style.transition = "none"; node.style.left = x + "px"; node.style.top = y + "px"; }
+
+  /* ================= SUSUN ATUR ================= */
+  var ROW_TOP = 640, ROW_H = 205, COL_W = 205, ROWS_LEFT = 70;
+  var QUEUE_Y = 548, QUEUE_FRONT_X = 566, QUEUE_GAP = 78, QUEUE_SLOTS = 6, GATE_X = 100, SPAWN_X = -60;
+  var WAITER_HOME = {x:745, y:610};
+  function seatX(i){ return ROWS_LEFT + (i % 4) * COL_W + COL_W / 2; }
+  function seatTop(i){ return ROW_TOP + Math.floor(i / 4) * ROW_H; }
+
   var rowsEl = $("rows");
   var seatEls = [], plateEls = [];
   for (var r = 0; r < 3; r++) {
     var row = el("div", "row"); row.style.top = (r * ROW_H) + "px"; row.style.zIndex = r + 1;
     row.appendChild(el("div", "table"));
     for (var c = 0; c < 4; c++) {
-      var seat = el("div", "seat"); seat.style.left = (c * 205) + "px";
+      var seat = el("div", "seat"); seat.style.left = (c * COL_W) + "px";
       seat.appendChild(el("div", "chair"));
       seat.appendChild(el("div", "emptyLabel", "kosong"));
       row.appendChild(seat);
-      var plate = el("div", "plate"); plate.style.left = (c * 205 + 42) + "px";
+      var plate = el("div", "plate"); plate.style.left = (c * COL_W + 42) + "px";
       plate.appendChild(el("div", "foods"));
       row.appendChild(plate);
       seatEls.push(seat); plateEls.push(plate);
@@ -337,106 +462,322 @@
     rowsEl.appendChild(row);
   }
 
+  /* ================= KEADAAN ================= */
   var seats = new Array(SEATS).fill(null);
-  var guests = new Map();
+  var guests = new Map();        // semua tetamu dikenali (duduk, datang, beratur di pintu)
+  var doorQ = [];                // tetamu menunggu kerusi kosong
+  var buffetQ = [];              // tetamu beratur di meja hidang
+  var tasks = [];                // permintaan untuk pelayan
 
-  function updateCount(){ $("seatCount").textContent = "Tetamu " + guests.size + "/" + SEATS; }
+  function seatedCount(){ var n = 0; for (var i = 0; i < SEATS; i++) if (seats[i]) n++; return n; }
+  function updateCount(){ $("seatCount").textContent = "Tetamu " + seatedCount() + "/" + SEATS; }
 
-  function makeAvatar(g){
-    var a = el("div", "ava");
-    var fallback = function(){ a.innerHTML = ""; a.style.background = colorFor(g.name); a.textContent = (g.name.replace(/^[^A-Za-z0-9]+/, "").charAt(0) || "?").toUpperCase(); };
-    if (g.img) {
-      var im = new Image();
-      im.referrerPolicy = "no-referrer";
-      im.alt = "";
-      im.onerror = fallback;
-      im.src = g.img;
-      a.appendChild(im);
-    } else fallback();
-    return a;
-  }
-
+  /* ---------- tetamu di kerusi ---------- */
   function renderGuest(g, animate){
     var seat = seatEls[g.seat];
     var old = seat.querySelector(".guest:not(.leave)");
     if (old) old.remove();
     var ge = el("div", "guest" + (animate ? " enter" : ""));
-    ge.appendChild(makeAvatar(g));
+    ge.appendChild(fillAvatar(el("div", "ava"), g));
     ge.appendChild(el("div", "gname", g.name));
     seat.appendChild(ge);
+    seat.classList.remove("reserved");
     seat.classList.add("filled");
     g.el = ge;
-    if (animate) setTimeout(function(){ ge.classList.remove("enter"); }, 800);
+    if (animate) setTimeout(function(){ ge.classList.remove("enter"); }, 600);
   }
 
-  function evict(g){
-    if (g.el) {
-      var e = g.el; e.classList.add("leave");
-      bubbleSeat(g.seat, "Kenyang! 👋");
-      setTimeout(function(){ e.remove(); }, 650);
-    }
-    plateEls[g.seat].querySelector(".foods").innerHTML = "";
-    seatEls[g.seat].classList.remove("filled");
-    seats[g.seat] = null;
-    guests.delete(g.id);
-  }
-
-  function ensureGuest(name, img){
-    name = shortName(name);
-    if (!name) return null;
-    var id = name.toLowerCase();
-    var g = guests.get(id), now = Date.now();
-    if (g) {
-      g.last = now;
-      if (img && !g.img) { g.img = img; renderGuest(g, false); }
-      g.isNew = false;
-      return g;
-    }
-    var idx = seats.indexOf(null);
-    if (idx === -1) {
-      var oldest = null, score = Infinity;
-      guests.forEach(function(x){ if (x.last < score) { score = x.last; oldest = x; } });
-      idx = oldest.seat;
-      evict(oldest);
-    }
-    g = {id:id, name:name, img:img || "", seat:idx, last:now, isNew:true, el:null};
-    seats[idx] = g; guests.set(id, g);
-    var delay = seatEls[idx].querySelector(".guest.leave") ? 420 : 0;
-    setTimeout(function(){ if (seats[idx] === g) renderGuest(g, true); }, delay);
-    updateCount(); saveSoon();
-    return g;
+  function putFood(g, emoji){
+    var plate = plateEls[g.seat], box = plate.querySelector(".foods");
+    box.querySelectorAll(".dirty").forEach(function(x){ x.remove(); });
+    while (box.children.length >= 3) box.removeChild(box.firstChild);
+    var f = el("span", "food drop", emoji);
+    box.appendChild(f);
+    setTimeout(function(){ f.classList.remove("drop"); }, 700);
+    if (g.el) { g.el.classList.remove("chomp"); void g.el.offsetWidth; g.el.classList.add("chomp"); }
   }
 
   var seatBubbles = [];
   function bubbleSeat(idx, text){
     var old = seatBubbles[idx]; if (old) old.remove();
     var b = el("div", "bubble", text);
-    b.style.left = (70 + (idx % 4) * 205 + 102) + "px";
-    b.style.top = (ROW_TOP + Math.floor(idx / 4) * ROW_H - 56) + "px";
+    b.style.left = seatX(idx) + "px";
+    b.style.top = (seatTop(idx) - 52) + "px";
     $("bubbles").appendChild(b);
     seatBubbles[idx] = b;
     setTimeout(function(){ b.remove(); if (seatBubbles[idx] === b) seatBubbles[idx] = null; }, 3300);
   }
   function bubble(g, text){
-    var go = function(){ if (seats[g.seat] === g) bubbleSeat(g.seat, text); };
-    if (g.el) go(); else setTimeout(go, 500);
+    if (g.state === "seated" && seats[g.seat] === g) bubbleSeat(g.seat, text);
+    else if (g.walker) walkerBubble(g, text);
+  }
+  function walkerBubble(g, text){
+    var w = g.walker; if (!w) return;
+    var old = w.querySelector(".bubble"); if (old) old.remove();
+    var b = el("div", "bubble", text);
+    b.style.left = "42px"; b.style.top = "-50px"; b.style.fontSize = "20px";
+    w.appendChild(b);
+    setTimeout(function(){ b.remove(); }, 3300);
   }
 
-  function serve(g, dish, quiet){
-    var plate = plateEls[g.seat], box = plate.querySelector(".foods");
-    var put = function(){
-      if (seats[g.seat] !== g) return;
-      while (box.children.length >= 3) box.removeChild(box.firstChild);
-      var f = el("span", "food drop", dish.e);
-      box.appendChild(f);
-      setTimeout(function(){ f.classList.remove("drop"); }, 700);
-      var st = el("div", "steam", "♨️"); plate.appendChild(st); setTimeout(function(){ st.remove(); }, 1700);
-      if (g.el) { g.el.classList.remove("chomp"); void g.el.offsetWidth; g.el.classList.add("chomp"); }
-    };
-    if (g.el) put(); else setTimeout(put, 550);
-    if (!quiet) bubble(g, dish.e + " " + dish.n);
+  var reqEls = [];
+  function renderReq(idx){
+    var g = seats[idx];
+    var mine = tasks.filter(function(t){ return t.g === g; });
+    var e = reqEls[idx];
+    if (!g || g.state !== "seated" || !mine.length) { if (e) { e.remove(); reqEls[idx] = null; } return; }
+    if (!e) { e = el("div", "req"); $("bubbles").appendChild(e); reqEls[idx] = e; }
+    e.style.left = (seatX(idx) + 34) + "px";
+    e.style.top = (seatTop(idx) - 6) + "px";
+    e.textContent = mine.slice(0, 3).map(function(t){ return t.item.e; }).join("");
+    if (mine.length > 3) { var b = el("b", null, "+" + (mine.length - 3)); e.appendChild(b); }
+  }
+
+  /* ---------- datang, beratur, duduk ---------- */
+  function newGuest(name, img){
+    name = shortName(name);
+    if (!name) return null;
+    var id = name.toLowerCase();
+    var g = guests.get(id), now = Date.now();
+    if (g) {
+      g.last = now;
+      if (img && !g.img) { g.img = img; if (g.state === "seated") renderGuest(g, false); }
+      g.isNew = false;
+      return g;
+    }
+    g = {id:id, name:name, img:img || "", seat:-1, last:now, isNew:true, el:null, state:"door", walker:null, seatedAt:0};
+    guests.set(id, g);
+    var idx = seats.indexOf(null);
+    if (idx === -1) { doorQ.push(g); renderDoorQ(); }
+    else admit(g, idx);
+    return g;
+  }
+
+  function admit(g, idx){
+    g.seat = idx; seats[idx] = g; g.state = "coming";
+    seatEls[idx].classList.add("reserved");
+    var w = el("div", "walker");
+    var av = el("div", "wava"); fillAvatar(av, g); w.appendChild(av);
+    w.appendChild(el("div", "wname", g.name));
+    w.appendChild(el("div", "carry"));
+    $("walkers").appendChild(w);
+    place(w, SPAWN_X, QUEUE_Y);
+    g.walker = w; g.qx = null; g.ready = false;
+    buffetQ.push(g);
+    layoutQueue();
+    updateCount();
+  }
+
+  function slotX(i){ return i < QUEUE_SLOTS ? QUEUE_FRONT_X - i * QUEUE_GAP : GATE_X - 30; }
+  function layoutQueue(){
+    buffetQ.forEach(function(g, i){
+      var x = slotX(i);
+      if (g.qx === x) return;
+      g.qx = x; g.ready = false;
+      (function(g, x){ moveTo(g.walker, x, QUEUE_Y, .55, function(){ if (g.qx === x) { g.ready = true; pumpBuffet(); } }); })(g, x);
+    });
+    pumpBuffet();
+  }
+
+  var serving = false;
+  function pumpBuffet(){
+    if (serving || !buffetQ.length) return;
+    var g = buffetQ[0];
+    if (!g.ready || g.qx !== QUEUE_FRONT_X) return;
+    serving = true;
+    var wait = buffetQ.length > 4 ? 450 : 900;
+    setTimeout(function(){
+      g.walker.querySelector(".carry").textContent = "🍛";
+      buffetQ.shift();
+      serving = false;
+      layoutQueue();
+      walkToSeat(g);
+    }, wait);
+  }
+
+  function walkToSeat(g){
+    var idx = g.seat, tx = seatX(idx), ty = seatTop(idx) + 44;
+    moveTo(g.walker, tx, Math.min(QUEUE_Y + 40, ty), .7, function(){
+      moveTo(g.walker, tx, ty, .7, function(){
+        if (seats[idx] !== g) { g.walker.remove(); g.walker = null; return; }
+        g.walker.remove(); g.walker = null;
+        g.state = "seated"; g.seatedAt = Date.now();
+        renderGuest(g, true);
+        putFood(g, "🍛");
+        bubbleSeat(idx, pick(GREETS));
+        renderReq(idx);
+        pumpWaiter();
+        saveSoon();
+      });
+    });
+  }
+
+  function leave(g, why){
+    var idx = g.seat;
+    if (g.el) {
+      var e = g.el; e.classList.add("leave");
+      bubbleSeat(idx, why || "Kenyang! 👋");
+      setTimeout(function(){ e.remove(); }, 650);
+      g.el = null;
+    }
+    var box = plateEls[idx].querySelector(".foods");
+    box.innerHTML = "";
+    var d = el("span", "food dirty", "🍽️"); box.appendChild(d);
+    setTimeout(function(){ if (d.parentNode) d.remove(); }, 3000);
+    seatEls[idx].classList.remove("filled");
+    tasks = tasks.filter(function(t){ return t.g !== g; });
+    seats[idx] = null;
+    guests.delete(g.id);
+    g.state = "gone";
+    renderReq(idx);
+    updateCount();
+    saveSoon();
+    setTimeout(function(){
+      if (seats[idx] || !doorQ.length) return;
+      var next = doorQ.shift(); renderDoorQ();
+      if (next.state === "door") admit(next, idx);
+    }, 700);
+  }
+
+  function renderDoorQ(){
+    var box = $("doorQ"); box.innerHTML = "";
+    if (!doorQ.length) { box.classList.remove("busy"); box.appendChild(el("span", null, "🚪 Pintu terbuka")); return; }
+    box.classList.add("busy");
+    box.appendChild(el("span", null, "🚪 Beratur " + doorQ.length));
+    doorQ.slice(0, 3).forEach(function(g){ box.appendChild(fillAvatar(el("div", "mini"), g)); });
+  }
+
+  /* tetamu yang lama senyap beri kerusi kepada yang menunggu */
+  setInterval(function(){
+    var now = Date.now();
+    doorQ = doorQ.filter(function(g){ if (now - g.last > 10 * 60000) { guests.delete(g.id); g.state = "gone"; return false; } return true; });
+    renderDoorQ();
+    var oldest = null;
+    for (var i = 0; i < SEATS; i++) {
+      var g = seats[i];
+      if (!g || g.state !== "seated") continue;
+      if (now - g.last > 6 * 60000) { leave(g); continue; }
+      if (doorQ.length && now - g.last > 40000 && now - g.seatedAt > 40000 && !tasks.some(function(t){ return t.g === g; })) {
+        if (!oldest || g.last < oldest.last) oldest = g;
+      }
+    }
+    if (oldest) leave(oldest);
+  }, 3000);
+
+  /* ================= PELAYAN ================= */
+  var waiter = $("waiter"), waiterBusy = false;
+  place(waiter, WAITER_HOME.x, WAITER_HOME.y);
+
+  function addTask(g, item, isDish){
+    var mine = tasks.filter(function(t){ return t.g === g; });
+    if (mine.length >= 4) { bubble(g, "Sabar ya, pelayan datang 🙏"); return; }
+    tasks.push({g:g, item:item, dish:!!isDish, at:Date.now(), late:false});
+    if (g.state === "seated") renderReq(g.seat);
+    bubble(g, (isDish ? "Nak " : "Minta ") + item.n.toLowerCase() + " " + item.e);
+    pumpWaiter();
+  }
+
+  function pumpWaiter(){
+    if (waiterBusy) return;
+    tasks = tasks.filter(function(t){ return t.g.state !== "gone"; });
+    var t = null;
+    for (var i = 0; i < tasks.length; i++) if (tasks[i].g.state === "seated") { t = tasks[i]; break; }
+    if (!t) { moveTo(waiter, WAITER_HOME.x, WAITER_HOME.y, .9); waiter.querySelector(".tray").textContent = ""; return; }
+    waiterBusy = true;
+    var g = t.g, idx = g.seat;
+    waiter.querySelector(".tray").textContent = t.item.e;
+    var fast = tasks.length > 5 ? 1.6 : 1.05;
+    moveTo(waiter, seatX(idx) + 70, seatTop(idx) + 70, fast, function(){
+      var k = tasks.indexOf(t); if (k !== -1) tasks.splice(k, 1);
+      waiter.querySelector(".tray").textContent = "";
+      if (seats[idx] === g && g.state === "seated") {
+        if (t.dish) { putFood(g, t.item.e); bubbleSeat(idx, t.item.e + " " + t.item.n + " sampai!"); }
+        else bubbleSeat(idx, "✓ " + t.item.n + ". Terima kasih!");
+        renderReq(idx);
+        addMood(t.late ? 2 : 4);
+        lastServe = Date.now();
+      }
+      setTimeout(function(){ waiterBusy = false; pumpWaiter(); }, 200);
+    });
+  }
+
+  /* ================= MOOD MAK PENGANTIN ================= */
+  var mood = 70, lastServe = Date.now(), lastCheer = 0;
+  function renderMood(){
+    $("moodFill").style.width = mood + "%";
+    $("moodFace").textContent = mood >= 85 ? "😍" : mood >= 60 ? "🙂" : mood >= 35 ? "😐" : "😠";
+    $("moodLabel").textContent = "Mak Pengantin " + Math.round(mood) + "%";
+  }
+  function addMood(n){
+    var before = mood;
+    mood = Math.max(0, Math.min(100, mood + n));
+    renderMood();
+    var m = $("mood"); m.classList.remove("pop"); void m.offsetWidth; m.classList.add("pop");
+    if (before < 95 && mood >= 95 && Date.now() - lastCheer > 60000) { lastCheer = Date.now(); toast("😍 Mak Pengantin senyum lebar!"); }
+    if (before >= 35 && mood < 35) toast("😠 Mak Pengantin dah masam muka!");
     saveSoon();
   }
+  setInterval(function(){
+    var now = Date.now();
+    tasks.forEach(function(t){ if (!t.late && t.g.state === "seated" && now - t.at > 30000) { t.late = true; addMood(-3); } });
+    if (seatedCount() && now - lastServe > 60000) { addMood(-2); lastServe = now - 40000; }
+  }, 5000);
+
+  var toastT = null;
+  function toast(text){
+    var box = $("toast"); box.innerHTML = "";
+    box.appendChild(el("div", "toastIn", text));
+    clearTimeout(toastT); toastT = setTimeout(function(){ box.innerHTML = ""; }, 3100);
+  }
+
+  /* ================= KUCING PENCURI ================= */
+  var cat = $("cat"), catState = "off", catTimer = null;
+  var CAT_Y = 520, CAT_START = 1140, CAT_STOP = 905;
+  function scheduleCat(first){
+    clearTimeout(catTimer);
+    var wait = TEST ? rand(25000, 45000) : rand(100000, 200000);
+    if (first) wait = TEST ? 15000 : wait;
+    catTimer = setTimeout(function(){ if (seatedCount()) spawnCat(); else scheduleCat(); }, wait);
+  }
+  function spawnCat(){
+    if (catState !== "off") return;
+    clearTimeout(catTimer);
+    catState = "coming";
+    cat.classList.remove("hidden");
+    cat.querySelector(".loot").textContent = "";
+    cat.querySelector(".lbl").textContent = "Taip halau!";
+    cat.querySelector(".c").classList.remove("flip");
+    place(cat, CAT_START, CAT_Y);
+    toast("🐈 Kucing datang! Taip halau");
+    moveTo(cat, CAT_STOP, CAT_Y, (CAT_START - CAT_STOP) / 15000, stealFood);
+  }
+  function stealFood(){
+    if (catState !== "coming") return;
+    catState = "running";
+    var dishes = document.querySelectorAll("#buffet .dish:not(.gone)");
+    var d = dishes.length ? pick(Array.from(dishes)) : null;
+    var loot = d ? d.textContent : "🍗";
+    if (d) { d.classList.add("gone"); setTimeout(function(){ d.classList.remove("gone"); }, 8000); }
+    cat.querySelector(".loot").textContent = loot;
+    cat.querySelector(".lbl").textContent = "Hehe 😼";
+    toast("😾 Kucing curi lauk!");
+    addMood(-12);
+    cat.querySelector(".c").classList.add("flip");
+    moveTo(cat, CAT_START + 40, CAT_Y, .8, catGone);
+  }
+  function chaseCat(name){
+    if (catState !== "coming") return false;
+    catState = "running";
+    cat.querySelector(".lbl").textContent = "Lari! 🙀";
+    cat.querySelector(".c").classList.add("flip");
+    moveTo(cat, CAT_START + 40, CAT_Y, 1.6, catGone);
+    toast("🧹 " + (name || "Penonton") + " halau kucing!");
+    addMood(5);
+    var g = guests.get(String(name || "").toLowerCase());
+    if (g) bubble(g, "Hero kenduri! 🧹");
+    return true;
+  }
+  function catGone(){ cat.classList.add("hidden"); catState = "off"; scheduleCat(); }
 
   /* ================= PENGENDALI ACARA ================= */
   var seen = new Map();
@@ -447,8 +788,10 @@
     seen.set(key, now); return false;
   }
 
-  var GREETS = ["Assalamualaikum! 👋", "Lapar ni! 😋", "Jemput makan! 🙏", "Hai semua! 👋", "Tahniah pengantin! 💐"];
-  var CMD = /(?:^|\s)[!！]\s*(order|oder|odr|makan|pesan|nak)\b\s*(.*)$/i;
+  var GREETS = ["Assalamualaikum! 👋", "Sedapnya bau! 😋", "Jemput makan! 🙏", "Hai semua! 👋", "Tahniah pengantin! 💐", "Bila kau nak kahwin? 😏", "Lapar gila ni! 🤤"];
+  var ORDER_CMD = /(?:^|\s)[!！]\s*(order|oder|odr|makan|pesan|nak)\b\s*(.*)$/i;
+  var REQ_CMD = /(?:^|\s)[!！]\s*(?:minta|request|req)?\s*([a-z][a-z ]{0,24})/i;
+  var HALAU = /(^|[^a-z])(halau|shoo|syuh|syoh|hus)([^a-z]|$)/i;
 
   function handle(d){
     if (!d) return;
@@ -465,7 +808,7 @@
     var ev = d.event || "";
     var meta = (d.meta && typeof d.meta === "object") ? d.meta : {};
 
-    var dk = d.id != null ? "id:" + d.id : (meta.messageId ? "m:" + meta.messageId : (ev === "liked" ? null : ev + "|" + name + "|" + msg + "|" + (d.hasDonation || "")));
+    var dk = d.id != null ? "id:" + d.id : (meta.messageId ? "m:" + meta.messageId : ev + "|" + name + "|" + msg + "|" + (d.hasDonation || ""));
     if (dk && isDupe(dk)) return;
 
     if (DEBUG) debugLog(d, name, msg);
@@ -476,34 +819,38 @@
   }
 
   function onChat(name, img, msg){
-    var g = ensureGuest(name, img);
+    var g = newGuest(name, img);
     if (!g) return;
-    var m = msg.match(CMD);
+    if (HALAU.test(msg) && chaseCat(g.name)) return;
+
+    var m = msg.match(ORDER_CMD);
     if (m) {
-      var item = m[2] || "";
-      var dish = item ? findDish(item) : DEFAULT_DISH;
-      if (dish) serve(g, dish);
-      else { serve(g, DEFAULT_DISH, true); bubble(g, "Habis! Ambil nasi minyak 😄"); }
+      var item = (m[2] || "").trim();
+      var dish = item ? findIn(DKEYS, item) : DEFAULT_DISH;
+      if (dish) addTask(g, dish, true);
+      else { addTask(g, DEFAULT_DISH, true); bubble(g, "Itu habis! Ambil nasi minyak 😄"); }
       return;
     }
-    if (/(?:^|\s)[!！]\s*menu\b/i.test(msg)) { var ms = $("menuStrip"); ms.classList.remove("pulse"); void ms.offsetWidth; ms.classList.add("pulse"); }
-    if (g.isNew) {
-      bubble(g, pick(GREETS));
-      var sirap = DISHES[DISHES.length - 1];
-      setTimeout(function(){ serve(g, sirap, true); }, 900);
+    if (/(?:^|\s)[!！]\s*menu\b/i.test(msg)) { var ms = $("menuStrip"); ms.classList.remove("pulse"); void ms.offsetWidth; ms.classList.add("pulse"); return; }
+    var rq = msg.match(REQ_CMD), hit = null;
+    if (rq) hit = findAny(rq[1]);
+    if (!hit) {
+      var words = norm(msg).trim().split(" ").filter(Boolean).length;
+      if (words && words <= 4) hit = findAny(msg);
     }
+    if (hit) addTask(g, hit.item, hit.dish);
   }
 
   /* ================= DEBUG ================= */
   var dbg = [];
   function debugLog(d, name, msg){
     var box = $("debug"); box.classList.remove("hidden");
-    dbg.unshift(new Date().toLocaleTimeString() + " [" + (d.event || "chat") + "] " + name + " : " + msg.slice(0, 60) + (d.hasDonation ? " | dono=" + d.hasDonation : "") + " | avatar=" + (d.chatimg ? "ada" : "tiada"));
+    dbg.unshift(new Date().toLocaleTimeString() + " [" + (d.event || "chat") + "] " + name + " : " + msg.slice(0, 60) + " | avatar=" + (d.chatimg ? "ada" : "tiada"));
     dbg = dbg.slice(0, 12); box.textContent = dbg.join("\n");
   }
 
   /* ================= SIMPAN KEADAAN ================= */
-  var STORE = "kenduriLive2:" + (SESSION || "test");
+  var STORE = "kenduriLive3:" + (SESSION || "test");
   var saveTimer = null;
   function saveSoon(){
     if (TEST && !SESSION) return;
@@ -511,8 +858,9 @@
     saveTimer = setTimeout(function(){
       saveTimer = null;
       try {
-        var list = []; guests.forEach(function(g){ list.push({n:g.name, i:g.img, s:g.seat, l:g.last}); });
-        localStorage.setItem(STORE, JSON.stringify({t:Date.now(), g:list}));
+        var list = [];
+        for (var i = 0; i < SEATS; i++) { var g = seats[i]; if (g && g.state === "seated") list.push({n:g.name, i:g.img, s:g.seat, l:g.last}); }
+        localStorage.setItem(STORE, JSON.stringify({t:Date.now(), g:list, m:mood}));
       } catch (e) {}
     }, 2000);
   }
@@ -521,11 +869,12 @@
     try {
       var raw = JSON.parse(localStorage.getItem(STORE) || "null");
       if (!raw || Date.now() - raw.t > 20 * 60 * 1000) return;
+      if (typeof raw.m === "number") mood = Math.max(0, Math.min(100, raw.m));
       (raw.g || []).forEach(function(x){
         if (typeof x.s !== "number" || x.s < 0 || x.s >= SEATS || seats[x.s]) return;
-        var g = {id:String(x.n).toLowerCase(), name:shortName(x.n), img:safeImg(x.i), seat:x.s, last:x.l || 0, isNew:false, el:null};
+        var g = {id:String(x.n).toLowerCase(), name:shortName(x.n), img:safeImg(x.i), seat:x.s, last:x.l || Date.now(), isNew:false, el:null, state:"seated", walker:null, seatedAt:Date.now()};
         if (!g.name) return;
-        seats[g.seat] = g; guests.set(g.id, g); renderGuest(g, false);
+        seats[g.seat] = g; guests.set(g.id, g); renderGuest(g, false); putFood(g, "🍛");
       });
     } catch (e) {}
   }
@@ -564,8 +913,9 @@
   /* ================= MOD UJIAN ================= */
   var FAKE = ["pakcik.rahim","kak_long_92","adik.manis","budak_bintulu","mat_motor","iban.gamer","nenek_kebaya","cikgu_zul","along.sarawak","mak.andam","jejaka_miri","si_comel","tok.penghulu","abang_grab","minah.kek","bujang_senang","dayang_senandung","awang.kenyalang"];
   var FACES = ["😀","😎","🥳","🤠","😺","🐯","👳","🧕","👵","👴","🐼","🦊"];
-  var CHATS = ["best gila", "lapar dah ni", "salam dari Kuching", "tahniah!!", "ada lagi ke rendang", "mantap", "hai semua", "first time sini"];
+  var CHATS = ["best gila", "lapar dah ni", "salam dari Kuching", "tahniah!!", "mantap", "hai semua", "first time sini", "sedap ke?"];
   var ORDERS = ["!order nasi minyak","!order rendang","!order teh tarik","!order kuih","!order ayam masak merah","!makan satay","!order cendol","!order pizza","!order kopi","!order dalca","!order air sirap","!order lemang"];
+  var REQS = ["!air","!tisu","!sudu","!ais","!tambah nasi","tisu","air kosong","!tapau","!kipas","!cucuk gigi","sudu"];
   function fakeAvatar(name){
     if (Math.random() < .35) return "";
     var bg = colorFor(name), f = FACES[name.length % FACES.length];
@@ -573,21 +923,25 @@
     return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
   }
   var simCount = 0;
-  function simName(newOne){
-    if (!newOne && guests.size) { var arr = Array.from(guests.values()); return arr[Math.floor(Math.random() * arr.length)].name; }
-    simCount++; var n = pick(FAKE); return simCount > FAKE.length ? n + simCount : n;
-  }
+  function seatedNames(){ var a = []; for (var i = 0; i < SEATS; i++) if (seats[i] && seats[i].state === "seated") a.push(seats[i].name); return a; }
+  function newName(){ simCount++; var n = pick(FAKE); return simCount > FAKE.length ? n + simCount : n; }
+  function someName(){ var a = seatedNames(); return a.length ? pick(a) : newName(); }
+  function say(n, text){ handle({type:"tiktok", chatname:n, chatimg:fakeAvatar(n), chatmessage:text, event:false}); }
   var sim = {
-    comment: function(){ var n = simName(true); handle({type:"tiktok", chatname:n, chatimg:fakeAvatar(n), chatmessage:pick(CHATS), event:false}); },
-    order: function(){ var n = simName(Math.random() < .3); handle({type:"tiktok", chatname:n, chatimg:fakeAvatar(n), chatmessage:pick(ORDERS), event:false}); },
-    fill: function(){ for (var i = 0; i < 14; i++) setTimeout(sim.comment, i * 250); }
+    comment: function(){ say(newName(), pick(CHATS)); },
+    order: function(){ say(someName(), pick(ORDERS)); },
+    request: function(){ say(someName(), pick(REQS)); },
+    fill: function(){ for (var i = 0; i < 16; i++) setTimeout(sim.comment, i * 300); },
+    cat: function(){ spawnCat(); },
+    halau: function(){ say(someName(), "halau!"); }
   };
   var autoOn = true, autoTimer = null;
   function autoStep(){
     if (!autoOn) return;
     var r = Math.random();
-    if (r < .4) sim.comment(); else sim.order();
-    autoTimer = setTimeout(autoStep, rand(1100, 2400));
+    if (r < .3) sim.comment(); else if (r < .65) sim.order(); else sim.request();
+    if (catState === "coming" && Math.random() < .25) sim.halau();
+    autoTimer = setTimeout(autoStep, rand(1300, 2600));
   }
   function startTest(){
     var tp = $("testPanel"); tp.classList.remove("hidden");
@@ -595,14 +949,18 @@
     var btn = function(label, fn, cls){ var b = el("button", cls || "", label); b.onclick = fn; tp.appendChild(b); return b; };
     btn("+ Tetamu", sim.comment);
     btn("Order", sim.order);
+    btn("Minta air/tisu", sim.request);
     btn("Penuhkan meja", sim.fill);
+    btn("🐈 Kucing", sim.cat);
+    btn("Halau", sim.halau);
     var ab = btn("Auto: ON", function(){ autoOn = !autoOn; ab.textContent = "Auto: " + (autoOn ? "ON" : "OFF"); clearTimeout(autoTimer); if (autoOn) autoStep(); }, "teal");
     setTimeout(autoStep, 800);
   }
 
   /* ================= MULA ================= */
   restore();
-  updateCount();
+  renderMood(); renderDoorQ(); updateCount();
+  scheduleCat(true);
   if (SESSION) connect(); else setConn("ok", "Mod ujian");
   if (TEST) startTest();
 })();
