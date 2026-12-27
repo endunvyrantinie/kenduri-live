@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Kenduri LIVE overlay v2.4.1 -->
+<!-- Kenduri LIVE overlay v2.5 -->
 <html lang="ms">
 <head>
 <meta charset="utf-8">
@@ -424,7 +424,7 @@
      Disalin daripada enjin WebGL dalam Kenduri Empire (paparan asal game).
      Dunia: x = i, z = j, y = tinggi (unit petak). 2D "px" tinggi -> /PXU */
   var PXU = 37;
-  var R3 = {ok:false, gl:null, cv:null, az:Math.PI/4, el:.82, view:new Float32Array(16), proj:new Float32Array(16), vp:new Float32Array(16), eye:[0,0,0], track:new WeakMap(), unitPx:45};
+  var R3 = {ok:false, gl:null, cv:null, az:Math.PI/4, el:.74, view:new Float32Array(16), proj:new Float32Array(16), vp:new Float32Array(16), eye:[0,0,0], track:new WeakMap(), unitPx:45};
   function m4ident(o){o.fill(0);o[0]=o[5]=o[10]=o[15]=1;return o;}
   function m4mul(o,a,b){var r=new Float32Array(16);for(var c=0;c<4;c++)for(var rI=0;rI<4;rI++){var s=0;for(var k=0;k<4;k++)s+=a[k*4+rI]*b[c*4+k];r[c*4+rI]=s;}o.set(r);return o;}
   function m4persp(o,fovy,asp,n,f){var t=1/Math.tan(fovy/2);o.fill(0);o[0]=t/asp;o[5]=t;o[10]=(f+n)/(n-f);o[11]=-1;o[14]=2*f*n/(n-f);return o;}
@@ -496,12 +496,12 @@
     m4persp(R3.proj,fov,asp,.5,200);m4look(R3.view,e,R3.tgt,[0,1,0]);m4mul(R3.vp,R3.proj,R3.view);
   }
   function r3proj(x,y,z){var m=R3.vp;var X=m[0]*x+m[4]*y+m[8]*z+m[12],Yv=m[1]*x+m[5]*y+m[9]*z+m[13],Wv=m[3]*x+m[7]*y+m[11]*z+m[15];var w=Math.max(.05,Wv);return [(X/w*.5+.5)*W,(.5-Yv/w*.5)*H];}
-  var FIT = {x0:30, x1:1050, y0:352, y1:1136};
+  var FIT = {x0:30, x1:1050, y0:342, y1:1148};
   
   function r3Fit(){
     var cx=GW/2,cz=GH/2,dist=22;
     /* seluruh tapak yang ada isi: bumbung rumah, bucu khemah, laluan depan dan pintu masuk */
-    var cz0=78/PXU,pts=[[1.5,82/PXU,1.5],[0,0,0],[3,0,8],[5,0,10],[8,0,3],[10,0,5],[3,cz0,8],[5,cz0,10],[8,cz0,3],[10,cz0,5],[GW,0,GH],[9.15,1.45,10],[10,1.45,9.15],[4.6,0,.35],[4.9,26/PXU,.65]];
+    var cz0=78/PXU,pts=[[1.5,82/PXU,1.5],[3,0,8],[5,0,10],[8,0,3],[10,0,5],[3,cz0,8],[5,cz0,10],[8,cz0,3],[10,cz0,5],[9.15,1.45,10],[10,1.45,9.15],[9.15,0,10],[10,0,9.15],[4.6,0,.35],[4.9,26/PXU,.65],[1.5,0,5.5]];
     var bb=function(cx,cz,dist){r3SetCam(cx,cz,dist);var x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
       pts.forEach(function(p){var q=r3proj(p[0],p[1],p[2]);x0=Math.min(x0,q[0]);x1=Math.max(x1,q[0]);y0=Math.min(y0,q[1]);y1=Math.max(y1,q[1]);});
       return {cx:(x0+x1)/2,cy:(y0+y1)/2,w:x1-x0,h:y1-y0};};
@@ -548,7 +548,7 @@
     side(0,GH,GW,GH,-.26,0,0,1,T.s2);side(GW,0,GW,GH,-.26,0,1,0,T.s1);side(0,0,GW,0,-.26,0,0,-1,T.s2);side(0,0,0,GH,-.26,0,-1,0,T.s1);
     for(var i=0;i<GW;i++)for(var j=0;j<GH;j++){quad(i+.5,0,j+.5,1,1,(i+j)%2?T.y1:T.y2);}
     polyQ([[4.4,3.85],[GW,GH-.55],[GW,GH],[GW-.55,GH],[3.85,4.4]],.004,T.pa);
-    polyQ([[GW,GH-.55],[GW+2,GH+1.45],[GW+1.45,GH+2],[GW-.55,GH]],-.255,T.pa);
+    polyQ([[GW,GH-.55],[GW+9,GH+8.45],[GW+8.45,GH+9],[GW-.55,GH]],-.255,T.pa);
     CANOPIES.forEach(function(c){quad(c.i+1,.008,c.j+1,2,2,'#fffaeb');});
     var gl=R3.gl;
     var mk=function(a){var b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(a),gl.STATIC_DRAW);return b;};
@@ -563,7 +563,7 @@
     gl.drawArrays(gl.TRIANGLES,0,b.cnt);
     gl.disableVertexAttribArray(R3.a.C);gl.vertexAttrib3f(R3.a.C,1,1,1);gl.uniform1f(R3.u.VC,0);
   }
-  function r3Tree(x,z,s){s=s||1;cyl(x,z,.09*s,0,.6*s,'#8a5a2b');sph(x-.25*s,.9*s,z,.36*s,'#4caf3e');sph(x+.25*s,.9*s,z+.05,.36*s,'#4caf3e');sph(x,1.25*s,z,.42*s,'#5cbf4a');sph(x-.1*s,1.45*s,z-.1,.18*s,'#6cc957');shadow(x,z,.5*s);}
+  function r3Tree(x,z,s){s=s||1;var w=Math.sin(perfNow/1100+x*1.3+z*.7)*.06*s,u=w*.7,v=-w*.7;cyl(x,z,.09*s,0,.6*s,'#8a5a2b');sph(x-.25*s+u*.6,.9*s,z+v*.6,.36*s,'#4caf3e');sph(x+.25*s+u*.6,.9*s,z+.05+v*.6,.36*s,'#4caf3e');sph(x+u,1.25*s,z+v,.42*s,'#5cbf4a');sph(x-.1*s+u*1.3,1.45*s,z-.1+v*1.3,.18*s,'#6cc957');shadow(x,z,.5*s);}
   function r3House(){var rR='#e0683a',wR='#e8b97a';
     [[2.7,.3],[2.7,1.5],[2.7,2.7],[1.5,2.7],[.3,2.7],[.3,.3]].forEach(function(d){cyl(d[0],d[1],.06,0,Yp(14),'#6e4422');});
     bx(.3,.3,2.7,2.7,14,44,wR);
@@ -573,10 +573,10 @@
     prim('prism',1.5,Yp(44),1.5,3,Yp(76)-Yp(44),3,rR);
   }
   function r3Speaker(){var a=SPK[0],b=SPK[1];bx(a,b,a+.3,b+.3,0,26,'#2e2e2e');sph(a+.31,Yp(16),b+.15,.08,'#666');}
-  function r3Gate(){GATE.forEach(function(d){var i=d[0],j=d[1];cyl(i,j,.04,0,Yp(48),'#6e4422');[[-.18,1.1],[.18,1.1],[-.22,.85],[.22,.85],[0,1.35],[-.15,.6],[.15,.6]].forEach(function(e,k){sph(i+e[0]*.7,e[1],j-e[0]*.7,.09,k%3===2?'#e94e77':'#f4c542');});});}
+  function r3Gate(){GATE.forEach(function(d){var i=d[0],j=d[1];cyl(i,j,.04,0,Yp(48),'#6e4422');[[-.18,1.1],[.18,1.1],[-.22,.85],[.22,.85],[0,1.35],[-.15,.6],[.15,.6]].forEach(function(e,k){var b=Math.sin(perfNow/600+k*1.7+i)*.035;sph(i+e[0]*.7,e[1]+b,j-e[0]*.7,.09,k%3===2?'#e94e77':'#f4c542');});});}
   function r3Fire(it){[[it.i+.85,it.j+.4],[it.i+.5,it.j+.85]].forEach(function(d,n){var f=.12+Math.sin(perfNow/80+n*2)*.03;prim('cone',d[0],f/2+.02,d[1],.14,f,.14,'#ff8a2a',{flat:1});});}
   function r3Steam(x,y,z){var t=perfNow/1000;var gl=R3.gl;gl.enable(gl.BLEND);gl.depthMask(false);
-    for(var k=0;k<3;k++){var ph=(t*.8+k/3)%1;sph(x+(k-1)*.12+Math.sin(t*2+k)*.06,y+.2+ph*.6,z,.06+ph*.09,'#ffffff',{a:(1-ph)*.85,flat:1,g:'sph6'});}gl.depthMask(true);gl.disable(gl.BLEND);}
+    for(var k=0;k<5;k++){var ph=(t*.55+k/5)%1;sph(x+(k-2)*.07+Math.sin(t*1.6+k)*.1,y+.15+ph*1.1,z+Math.cos(t*1.3+k)*.05,.07+ph*.16,'#ffffff',{a:(1-ph)*.8,flat:1,g:'sph6'});}gl.depthMask(true);gl.disable(gl.BLEND);}
   function r3Kawah(it){var i=it.i,j=it.j;cyl(i+.92,j+.12,.09,0,Yp(13),'#d9443a');
     bx(i+.15,j+.15,i+.85,j+.85,0,14,'#c45b40');r3Fire(it);
     cyl(i+.5,j+.5,.42,Yp(14),Yp(19),'#2b2b2b');
@@ -638,8 +638,8 @@
     r3House();r3Speaker();r3Gate();
     if(BG)TREES.forEach(function(t){r3Tree(t[0],t[1]);});
     TABLES.forEach(r3Table);KAWAH.forEach(r3Kawah);BUFFETS.forEach(r3Buffet);DRINKS.forEach(r3Drinks);CANOPIES.forEach(r3CanopyPoles);
-    r3Person(MAK_L,MAK_POS[0],MAK_POS[1],MAK_L,{angry:mood<50,red:mood<30,yaw:Math.PI*.25});
-    r3Person(PAK_L,PAK_POS[0],PAK_POS[1],PAK_L,{yaw:Math.PI*.25});
+    r3Person(makA,MAK_POS[0],MAK_POS[1],MAK_L,{angry:mood<50,red:mood<30,bob:makA.walking?Math.abs(Math.sin(perfNow/120))*1.5:0});
+    r3Person(PAK_L,PAK_POS[0],PAK_POS[1],PAK_L,{yaw:Math.PI*.25+Math.sin(perfNow/2600)*.6});
     for(var s=0;s<SEATS;s++){var g=seats[s];if(!g||g.state!=='seated')continue;var d=SEAT_DEF[s];
       var yaw=r3faceTo(g,g.i,g.j,d.t.i+.5,d.t.j+.5);r3Person(g,g.i,g.j,g.look,{yaw:yaw,seated:true,angry:hasLate(g)});}
     walkers.forEach(function(g){r3Person(g,g.i,g.j,g.look,{bob:g.walking?Math.abs(Math.sin((g.anim||0)*10))*2:0,plate:g.plate});});
@@ -1075,6 +1075,7 @@
     catTimer = setTimeout(function(){ if (seatedCount()) spawnCat(); else scheduleCat(); }, wait);
   }
   function spawnCat(){
+    if (catState === "stroll") { catState = "off"; cat.on = false; }
     if (catState !== "off") return;
     clearTimeout(catTimer);
     catState = "coming";
@@ -1167,7 +1168,7 @@
     placed = [];
     var t = now(), hS = 30 * cam.s;
     var mk = {i:MAK_POS[0], j:MAK_POS[1]};
-    if (cat.on) { var cq = P(cat.i, cat.j, 24); bubble(cq[0], cq[1], cat.label, catState === "coming" ? "#d9443a" : "#fff8e8", catState === "coming" ? "#fff" : "#2b1a10", 1.05); }
+    if (cat.on && cat.label) { var cq = P(cat.i, cat.j, 24); bubble(cq[0], cq[1], cat.label, catState === "coming" ? "#d9443a" : "#fff8e8", catState === "coming" ? "#fff" : "#2b1a10", 1.05); }
     var mq = P(MAK_POS[0], MAK_POS[1]);
     if (makSayUntil > t) bubble(mq[0], headY(mk), makSay, mood < 35 ? "#ffe0d6" : "#fff3c4", mood < 35 ? "#8a2323" : "#5a3e12", .95);
     nameTag(mq[0], mq[1] + 10, "Mak Pengantin", null, .7, "#e3f6d3", "#1e4d3e");
@@ -1218,6 +1219,7 @@
     lastFrame = ts; perfNow = ts;
     walkers.slice().forEach(function(g){ stepActor(g, dt); });
     stepActor(waiter, dt);
+    stepActor(makA, dt); MAK_POS[0] = makA.i; MAK_POS[1] = makA.j;
     if (cat.on) stepActor(cat, dt);
     try { render(); } catch (e) { if (DEBUG) console.error(e); }
   }
@@ -1402,6 +1404,46 @@
     setTimeout(autoStep, 800);
     window.__kl = {seats:seats, guests:guests, tasks:function(){ return tasks; }, doorQ:function(){ return doorQ; }, buffetQ:function(){ return buffetQ; }, walkers:walkers, waiter:waiter, cat:cat, mood:function(){ return mood; }, handle:handle, sim:sim, spawnCat:spawnCat, render:render, step:function(dt){ walkers.slice().forEach(function(g){ stepActor(g, dt); }); stepActor(waiter, dt); if (cat.on) stepActor(cat, dt); }, setAuto:function(v){ autoOn = v; clearTimeout(autoTimer); }};
   }
+
+  /* ================= SUASANA (supaya tak nampak beku) ================= */
+  var makA = {i:MAK_POS[0], j:MAK_POS[1], path:[]};
+  var MAK_SPOTS = [[1.2, 3.6], [2.0, 3.25], [.95, 4.15], [1.9, 4.0], [1.5, 3.4]];
+  function makWander(){
+    if (!makA.path.length) { var p = MAK_SPOTS[Math.floor(Math.random() * MAK_SPOTS.length)]; moveTo(makA, [p], .55); }
+    setTimeout(makWander, rand(4500, 9000));
+  }
+  var IDLE_TALK = ["Jemput datang! Komen untuk makan 😊", "Siapa nak nasi minyak? 🍛", "Taip !order rendang 😋", "Jemput, jemput! Ada kuih 🍡", "Teh tarik panas ada! ☕"];
+  var idleN = 0;
+  function isQuiet(){ return !seatedCount() && !walkers.length && !doorQ.length; }
+  setInterval(function(){
+    if (isQuiet() && makSayUntil < now()) makTalk(IDLE_TALK[idleN++ % IDLE_TALK.length]);
+  }, 14000);
+  var PATROL = [[6.5, 6.5], [7.6, 7.6], [4.9, 4.9], [6.0, 6.0]];
+  setInterval(function(){
+    if (waiterBusy || tasks.length || waiter.path.length || buffetQ.length || Math.random() < .3) return;
+    var x = PATROL[Math.floor(Math.random() * PATROL.length)];
+    waiter.lane = [5.5, 5.5];
+    moveTo(waiter, [[5.5, 5.5], x], 1.4, function(){
+      setTimeout(function(){
+        if (waiterBusy || tasks.length || waiter.path.length) return;
+        moveTo(waiter, [[5.5, 5.5], WAITER_HOME], 1.4, function(){ if (!waiterBusy) waiter.lane = null; });
+      }, rand(1500, 3000));
+    });
+  }, 7000);
+  function catStroll(){
+    setTimeout(catStroll, rand(40000, 70000));
+    if (catState !== "off" || seatedCount()) return;
+    catState = "stroll"; cat.on = true; cat.loot = null; cat.label = "";
+    cat.i = CAT_START[0]; cat.j = CAT_START[1];
+    moveTo(cat, [[6.6, .9], [5.4, 1.3]], .9, function(){
+      setTimeout(function(){
+        if (catState !== "stroll") return;
+        moveTo(cat, [[6.6, .9], CAT_START], 1.1, function(){ if (catState === "stroll") { cat.on = false; catState = "off"; } });
+      }, 2500);
+    });
+  }
+  setTimeout(makWander, 2500);
+  setTimeout(catStroll, rand(8000, 15000));
 
   /* ================= MULA ================= */
   restore();
