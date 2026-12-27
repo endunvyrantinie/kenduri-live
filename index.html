@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Kenduri LIVE overlay v1.3 -->
+<!-- Kenduri LIVE overlay v1.3.1 -->
 <html lang="ms">
 <head>
 <meta charset="utf-8">
@@ -120,7 +120,7 @@
   .walker{position:absolute;width:84px;height:110px;margin-left:-42px;margin-top:-40px}
   .walker .wava{position:absolute;left:8px;top:0;width:68px;height:68px;border-radius:50%;border:5px solid var(--line);background:#fff;overflow:hidden;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:32px;box-shadow:0 4px 0 var(--line)}
   .walker .wava img{width:100%;height:100%;object-fit:cover}
-  .walker .wname{position:absolute;left:50%;top:66px;transform:translateX(-50%);max-width:150px;background:var(--cream);border:3px solid var(--line);border-radius:999px;padding:0 8px;font-weight:600;font-size:17px;line-height:22px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .walker .wname{position:absolute;left:50%;top:66px;transform:translateX(-50%);max-width:88px;background:var(--cream);border:3px solid var(--line);border-radius:999px;padding:0 6px;font-weight:600;font-size:15px;line-height:22px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .walker .carry{position:absolute;right:-14px;top:30px;font-size:34px;filter:drop-shadow(0 3px 0 rgba(74,47,23,.5))}
   .walker.moving .wava{animation:hop .36s ease-in-out infinite}
   @keyframes hop{50%{transform:translateY(-8px)}}
@@ -129,7 +129,8 @@
   #waiter .tag{position:absolute;left:50%;top:70px;transform:translateX(-50%);background:var(--teal);color:#fff;border:3px solid var(--line);border-radius:999px;padding:0 8px;font-weight:700;font-size:15px;line-height:20px;white-space:nowrap}
   #waiter .tray{position:absolute;right:-12px;top:-8px;font-size:32px}
   #waiter.moving .body{animation:hop .3s ease-in-out infinite}
-  #cat{position:absolute;width:120px;height:110px;margin-left:-60px;margin-top:-55px;z-index:13;pointer-events:none}
+  #cat{position:absolute;width:120px;height:110px;margin-left:-60px;margin-top:-55px;z-index:13;pointer-events:none;animation:catin .5s}
+  @keyframes catin{0%{opacity:0;transform:scale(.5)}100%{opacity:1;transform:none}}
   #cat .c{position:absolute;left:20px;top:26px;font-size:72px;line-height:1;filter:drop-shadow(0 4px 0 rgba(74,47,23,.5))}
   #cat .c.flip{transform:scaleX(-1)}
   #cat .lbl{position:absolute;left:50%;top:-16px;transform:translateX(-50%);background:var(--maroon);color:#fff;border:4px solid var(--line);border-radius:14px;padding:0 10px;font-weight:700;font-size:21px;line-height:30px;white-space:nowrap;animation:reqpulse .8s ease-in-out infinite}
@@ -140,7 +141,7 @@
   #menuStrip{position:absolute;left:60px;top:1292px;width:820px;background:var(--maroon);color:#fff;border:6px solid var(--line);border-radius:20px;box-shadow:0 6px 0 var(--line);font-weight:600;font-size:25px;line-height:1.35;text-align:center;padding:8px 16px;z-index:5}
   #menuStrip b{color:var(--gold)}
   #menuStrip.pulse{animation:pop .6s 2}
-  #toast{position:absolute;left:540px;top:596px;transform:translateX(-50%);z-index:30;pointer-events:none}
+  #toast{position:absolute;left:470px;top:396px;transform:translateX(-50%);z-index:30;pointer-events:none}
   .toastIn{background:var(--cream);border:5px solid var(--line);border-radius:22px;box-shadow:0 6px 0 var(--line);padding:6px 22px;font-weight:700;font-size:28px;white-space:nowrap;animation:toast 3s forwards}
   @keyframes toast{0%{opacity:0;transform:translateY(-14px) scale(.7)}10%{opacity:1;transform:none}85%{opacity:1}100%{opacity:0;transform:translateY(-10px)}}
 
@@ -439,7 +440,7 @@
 
   /* ================= SUSUN ATUR ================= */
   var ROW_TOP = 640, ROW_H = 205, COL_W = 205, ROWS_LEFT = 70;
-  var QUEUE_Y = 548, QUEUE_FRONT_X = 566, QUEUE_GAP = 78, QUEUE_SLOTS = 6, GATE_X = 100, SPAWN_X = -60;
+  var QUEUE_Y = 548, QUEUE_FRONT_X = 566, QUEUE_GAP = 94, QUEUE_SLOTS = 5, GATE_X = 100, SPAWN_X = -60;
   var WAITER_HOME = {x:745, y:610};
   function seatX(i){ return ROWS_LEFT + (i % 4) * COL_W + COL_W / 2; }
   function seatTop(i){ return ROW_TOP + Math.floor(i / 4) * ROW_H; }
@@ -732,7 +733,7 @@
 
   /* ================= KUCING PENCURI ================= */
   var cat = $("cat"), catState = "off", catTimer = null;
-  var CAT_Y = 520, CAT_START = 1140, CAT_STOP = 905;
+  var CAT_Y = 600, CAT_START = 860, CAT_STOP = 660, CAT_EXIT = 880;
   function scheduleCat(first){
     clearTimeout(catTimer);
     var wait = TEST ? rand(25000, 45000) : rand(100000, 200000);
@@ -763,14 +764,14 @@
     toast("😾 Kucing curi lauk!");
     addMood(-12);
     cat.querySelector(".c").classList.add("flip");
-    moveTo(cat, CAT_START + 40, CAT_Y, .8, catGone);
+    moveTo(cat, CAT_EXIT, CAT_Y, .8, catGone);
   }
   function chaseCat(name){
     if (catState !== "coming") return false;
     catState = "running";
     cat.querySelector(".lbl").textContent = "Lari! 🙀";
     cat.querySelector(".c").classList.add("flip");
-    moveTo(cat, CAT_START + 40, CAT_Y, 1.6, catGone);
+    moveTo(cat, CAT_EXIT, CAT_Y, 1.6, catGone);
     toast("🧹 " + (name || "Penonton") + " halau kucing!");
     addMood(5);
     var g = guests.get(String(name || "").toLowerCase());
