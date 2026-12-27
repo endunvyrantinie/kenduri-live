@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Kenduri LIVE overlay v1.1 -->
+<!-- Kenduri LIVE overlay v1.2 -->
 <html lang="ms">
 <head>
 <meta charset="utf-8">
@@ -45,24 +45,17 @@
   #seatCount{font-weight:600;font-size:26px}
   @keyframes blink{50%{opacity:.25}}
 
-  /* ---------- bar meriah ---------- */
-  #meriah{position:absolute;left:90px;top:332px;width:760px;height:58px;background:var(--cream);border:6px solid var(--line);border-radius:999px;box-shadow:0 6px 0 var(--line);overflow:hidden}
-  #meriahFill{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,var(--gold),#f39a3d,var(--maroon));transition:width .5s cubic-bezier(.3,1.4,.5,1)}
-  #meriahText{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:28px;color:var(--line);text-shadow:0 2px 0 rgba(255,255,255,.6)}
-  #meriah.pop{animation:barPop .5s}
-  @keyframes barPop{30%{transform:scale(1.06)}}
-
   /* ---------- halaman & khemah ---------- */
-  #yard{position:absolute;left:40px;top:410px;width:860px;height:785px;border:6px solid var(--line);border-radius:26px;
+  #yard{position:absolute;left:40px;top:352px;width:860px;height:862px;border:6px solid var(--line);border-radius:26px;
     background-color:var(--soil);
     background-image:conic-gradient(var(--soil2) 25%,transparent 0 50%,var(--soil2) 0 75%,transparent 0);
     background-size:110px 110px;box-shadow:0 8px 0 rgba(74,47,23,.55)}
-  #tent{position:absolute;left:28px;top:388px;width:884px;height:104px;z-index:3;pointer-events:none}
-  .pole{position:absolute;top:470px;width:18px;height:720px;background:#a77b3c;border:5px solid var(--line);border-radius:8px;z-index:1}
+  #tent{position:absolute;left:28px;top:330px;width:884px;height:104px;z-index:3;pointer-events:none}
+  .pole{position:absolute;top:412px;width:18px;height:800px;background:#a77b3c;border:5px solid var(--line);border-radius:8px;z-index:1}
   #poleL{left:58px} #poleR{left:864px}
 
   /* ---------- baris meja ---------- */
-  #rows{position:absolute;left:70px;top:492px;width:820px;height:700px;z-index:2}
+  #rows{position:absolute;left:70px;top:495px;width:820px;height:700px;z-index:2}
   .row{position:absolute;left:0;width:820px;height:230px}
   .table{position:absolute;left:-6px;right:-6px;top:150px;height:70px;background:#fff;border:6px solid var(--line);border-radius:16px;box-shadow:0 7px 0 var(--line);z-index:3}
   .table::after{content:"";position:absolute;left:-6px;right:-6px;bottom:-18px;height:16px;background:radial-gradient(circle at 22px -4px,#fff 15px,var(--line) 16px 20px,transparent 21px) repeat-x;background-size:44px 16px}
@@ -75,15 +68,12 @@
   .ava{position:absolute;left:46px;top:0;width:112px;height:112px;border-radius:50%;border:6px solid var(--line);background:#fff;overflow:hidden;box-shadow:0 5px 0 var(--line);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:54px;color:#fff}
   .ava img{width:100%;height:100%;object-fit:cover;display:block}
   .gname{position:absolute;left:4px;right:4px;top:112px;margin:0 auto;width:max-content;max-width:197px;background:var(--cream);border:4px solid var(--line);border-radius:999px;padding:0 12px;font-weight:600;font-size:24px;line-height:30px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;z-index:4}
-  .crown{position:absolute;left:136px;top:62px;font-size:42px;z-index:5;filter:drop-shadow(0 3px 0 var(--line));animation:bob 1.6s ease-in-out infinite}
-  .guest.vip .ava{border-color:#b8860b;box-shadow:0 5px 0 var(--line),0 0 0 8px rgba(242,195,63,.7)}
   .guest.enter{animation:enter .7s cubic-bezier(.3,1.5,.5,1)}
   .guest.leave{animation:leave .6s forwards}
   .guest.chomp .ava{animation:chomp .45s 2}
   @keyframes enter{0%{transform:translateX(-140px) scale(.4);opacity:0}100%{transform:none;opacity:1}}
   @keyframes leave{0%{opacity:1}100%{transform:translateY(-60px) scale(.5);opacity:0}}
   @keyframes chomp{50%{transform:scale(1.08,.92)}}
-  @keyframes bob{50%{transform:translateY(-6px)}}
   .bubble{position:absolute;transform:translateX(-50%);background:var(--cream);border:4px solid var(--line);border-radius:18px;padding:2px 14px;font-weight:600;font-size:24px;white-space:nowrap;max-width:330px;overflow:hidden;text-overflow:ellipsis;z-index:9;animation:bubble 3.2s forwards;pointer-events:none}
   .bubble::after{content:"";position:absolute;left:50%;bottom:-12px;margin-left:-9px;border:9px solid transparent;border-top-color:var(--line);border-bottom:0}
   @keyframes bubble{0%{opacity:0;transform:translate(-50%,10px) scale(.7)}10%{opacity:1;transform:translate(-50%,0) scale(1)}85%{opacity:1}100%{opacity:0;transform:translate(-50%,-10px)}}
@@ -97,33 +87,12 @@
   @keyframes steam{0%{opacity:0;transform:translate(-50%,0)}30%{opacity:.9}100%{opacity:0;transform:translate(-50%,-70px)}}
 
   /* ---------- papan menu ---------- */
-  #menuStrip{position:absolute;left:60px;top:1210px;width:820px;min-height:62px;background:var(--maroon);color:#fff;border:6px solid var(--line);border-radius:20px;box-shadow:0 6px 0 var(--line);font-weight:600;font-size:27px;display:flex;align-items:center;justify-content:center;text-align:center;padding:4px 16px;z-index:5}
+  #menuStrip{position:absolute;left:60px;top:1232px;width:820px;min-height:62px;background:var(--maroon);color:#fff;border:6px solid var(--line);border-radius:20px;box-shadow:0 6px 0 var(--line);font-weight:600;font-size:27px;display:flex;align-items:center;justify-content:center;text-align:center;padding:4px 16px;z-index:5}
   #menuStrip b{color:var(--gold)}
   #menuStrip.pulse{animation:barPop .6s 2}
-
-  /* ---------- banner hadiah ---------- */
+  @keyframes barPop{30%{transform:scale(1.06)}}
   #bubbles{position:absolute;left:0;top:0;width:1080px;height:1920px;z-index:15;pointer-events:none}
-  #banner{position:absolute;left:90px;top:620px;width:760px;z-index:20;pointer-events:none}
-  .gcard{position:relative;background:var(--cream);border:7px solid var(--line);border-radius:34px;box-shadow:0 10px 0 var(--line);padding:26px 28px 26px;text-align:center;animation:gin .55s cubic-bezier(.3,1.5,.5,1)}
-  .gcard.out{animation:gout .4s forwards}
-  @keyframes gin{0%{transform:scale(.3) rotate(-6deg);opacity:0}100%{transform:none;opacity:1}}
-  @keyframes gout{100%{transform:scale(.6);opacity:0}}
-  .gtag{display:inline-block;background:var(--teal);color:#fff;border:4px solid var(--line);border-radius:999px;padding:0 18px;font-weight:700;font-size:26px;margin-bottom:6px}
-  .gemoji{position:relative;z-index:0;font-size:170px;line-height:1.15;animation:bob 1s ease-in-out infinite}
-  .rays{position:absolute;left:50%;top:50%;width:330px;height:330px;margin:-165px 0 0 -165px;border-radius:50%;background:repeating-conic-gradient(rgba(242,195,63,.55) 0 12deg,transparent 12deg 24deg);animation:spin 6s linear infinite;z-index:-1}
-  @keyframes spin{to{transform:rotate(360deg)}}
-  .gwho{font-weight:700;font-size:44px;line-height:1.1;word-break:break-word}
-  .gwho .n{color:var(--teal)}
-  .gdish{font-weight:700;font-size:54px;color:var(--maroon);-webkit-text-stroke:2px var(--line);paint-order:stroke fill;line-height:1.1;margin-top:4px}
-  .gsub{font-weight:600;font-size:28px;margin-top:8px;opacity:.85}
-  .shake{animation:shake .5s 2}
-  @keyframes shake{25%{transform:translate(8px,-4px)}50%{transform:translate(-8px,4px)}75%{transform:translate(5px,3px)}}
 
-  /* ---------- konfeti & hati ---------- */
-  .confetti{position:absolute;top:-30px;width:18px;height:28px;border:3px solid var(--line);border-radius:4px;z-index:30;pointer-events:none;animation:fall var(--d,2.6s) linear forwards}
-  @keyframes fall{to{transform:translate(var(--x,0),2000px) rotate(var(--r,540deg))}}
-  .heart{position:absolute;font-size:40px;z-index:8;pointer-events:none;animation:heart 1.5s ease-out forwards}
-  @keyframes heart{0%{opacity:0;transform:translateY(0) scale(.5)}20%{opacity:1}100%{opacity:0;transform:translate(var(--x,0),-150px) scale(1.1)}}
 
   /* ---------- status sambungan ---------- */
   #conn{position:absolute;left:60px;top:120px;background:rgba(253,248,236,.95);border:4px solid var(--line);border-radius:999px;padding:2px 16px;font-weight:600;font-size:22px;z-index:40;transition:opacity 1s}
@@ -132,7 +101,7 @@
   #conn.dim{opacity:.35}
 
   /* ---------- panel ujian & debug ---------- */
-  #testPanel{position:absolute;left:60px;top:1300px;width:820px;background:rgba(253,248,236,.97);border:6px solid var(--line);border-radius:22px;padding:14px;z-index:50;display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+  #testPanel{position:absolute;left:60px;top:1324px;width:820px;background:rgba(253,248,236,.97);border:6px solid var(--line);border-radius:22px;padding:14px;z-index:50;display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
   #testPanel .t{width:100%;text-align:center;font-weight:700;font-size:26px}
   #testPanel button,.setup button{font-family:inherit;font-weight:700;font-size:24px;background:var(--gold);color:var(--line);border:4px solid var(--line);border-radius:16px;padding:8px 16px;box-shadow:0 5px 0 var(--line);cursor:pointer}
   #testPanel button:active,.setup button:active{transform:translateY(4px);box-shadow:0 1px 0 var(--line)}
@@ -167,8 +136,6 @@
     </div>
   </div>
 
-  <div id="meriah"><div id="meriahFill"></div><div id="meriahText">❤️ Kenduri Meriah 0/500</div></div>
-
   <div id="yard"></div>
   <div class="pole" id="poleL"></div>
   <div class="pole" id="poleR"></div>
@@ -182,8 +149,6 @@
   <div id="menuStrip"><span>Taip <b>!order</b> + menu: 🍛 nasi minyak · 🥘 rendang · 🧋 teh tarik · 🍡 kuih · 🍗 ayam</span></div>
 
   <div id="bubbles"></div>
-  <div id="banner"></div>
-  <div id="fx"></div>
   <div id="testPanel" class="hidden"></div>
   <div id="debug" class="hidden"></div>
 </div>
@@ -224,7 +189,6 @@
   var DEBUG = P.has("debug");
   var ADD_ON_JOIN = P.has("join");
   var SEATS = 12;
-  var START_GOAL = clampInt(P.get("goal"), 50, 100000, 500);
 
   var $ = function(id){ return document.getElementById(id); };
   var stage = $("stage");
@@ -333,14 +297,6 @@
     return null;
   }
 
-  var GIFT_DISHES = [
-    {min:0,   e:"🍢", n:"Satay Istimewa", tag:"HADIAH"},
-    {min:10,  e:"🍗", n:"Ayam Golek", tag:"HADIAH BESAR"},
-    {min:100, e:"🍖", n:"Kambing Golek", tag:"HADIAH MEWAH"},
-    {min:500, e:"🎂", n:"Kek Pengantin 7 Tingkat", tag:"KENDURI DIRAJA"}
-  ];
-  function giftTier(coins){ var t = 0; for (var i = 0; i < GIFT_DISHES.length; i++) if (coins >= GIFT_DISHES[i].min) t = i; return t; }
-
   /* ================= ALAT BANTU ================= */
   function textOf(html){
     if (html == null || html === false) return "";
@@ -362,7 +318,7 @@
   function pick(a){ return a[Math.floor(Math.random() * a.length)]; }
 
   /* ================= TEMPAT DUDUK ================= */
-  var ROW_TOP = 492, ROW_H = 228;
+  var ROW_TOP = 495, ROW_H = 228;
   var rowsEl = $("rows");
   var seatEls = [], plateEls = [];
   for (var r = 0; r < 3; r++) {
@@ -404,10 +360,9 @@
     var seat = seatEls[g.seat];
     var old = seat.querySelector(".guest:not(.leave)");
     if (old) old.remove();
-    var ge = el("div", "guest" + (animate ? " enter" : "") + (g.vipUntil > Date.now() ? " vip" : ""));
+    var ge = el("div", "guest" + (animate ? " enter" : ""));
     ge.appendChild(makeAvatar(g));
     ge.appendChild(el("div", "gname", g.name));
-    if (g.vipUntil > Date.now()) ge.appendChild(el("div", "crown", "👑"));
     seat.appendChild(ge);
     seat.classList.add("filled");
     g.el = ge;
@@ -440,11 +395,11 @@
     var idx = seats.indexOf(null);
     if (idx === -1) {
       var oldest = null, score = Infinity;
-      guests.forEach(function(x){ var s = x.last + (x.vipUntil > now ? 120000 : 0); if (s < score) { score = s; oldest = x; } });
+      guests.forEach(function(x){ if (x.last < score) { score = x.last; oldest = x; } });
       idx = oldest.seat;
       evict(oldest);
     }
-    g = {id:id, name:name, img:img || "", seat:idx, last:now, vipUntil:0, isNew:true, el:null};
+    g = {id:id, name:name, img:img || "", seat:idx, last:now, isNew:true, el:null};
     seats[idx] = g; guests.set(id, g);
     var delay = seatEls[idx].querySelector(".guest.leave") ? 420 : 0;
     setTimeout(function(){ if (seats[idx] === g) renderGuest(g, true); }, delay);
@@ -483,95 +438,6 @@
     saveSoon();
   }
 
-  /* ================= MERIAH ================= */
-  var meriah = {pts:0, lvl:1, goal:START_GOAL};
-  function renderBar(){
-    $("meriahFill").style.width = Math.min(100, meriah.pts / meriah.goal * 100) + "%";
-    $("meriahText").textContent = "❤️ Kenduri Meriah Tahap " + meriah.lvl + " · " + Math.floor(meriah.pts) + "/" + meriah.goal;
-  }
-  function addPoints(n){
-    if (!(n > 0)) return;
-    meriah.pts += n;
-    var up = false;
-    while (meriah.pts >= meriah.goal) {
-      meriah.pts -= meriah.goal;
-      meriah.lvl++;
-      meriah.goal = Math.round(meriah.goal * 1.5 / 10) * 10;
-      up = true;
-    }
-    if (up) celebrate(meriah.lvl);
-    renderBar();
-    var m = $("meriah"); m.classList.remove("pop"); void m.offsetWidth; m.classList.add("pop");
-    saveSoon();
-  }
-  function celebrate(lvl){
-    queueBanner({tag:"KENDURI MERIAH!", e:"🥁", who:"Terima kasih semua!", dish:"Tahap " + lvl, sub:"Semua tetamu dapat kuih 🍡", tier:2, key:"meriah" + lvl});
-    var kuih = DISHES.filter(function(d){ return d.n === "Kuih"; })[0];
-    setTimeout(function(){ guests.forEach(function(g){ serve(g, kuih, true); }); }, 600);
-  }
-  var lastHeart = 0;
-  function floatHeart(){
-    var now = Date.now(); if (now - lastHeart < 250) return; lastHeart = now;
-    var h = el("div", "heart", pick(["❤️","💖","💗","💕"]));
-    h.style.left = (100 + Math.min(1, meriah.pts / meriah.goal) * 700 + rand(-20, 20)) + "px";
-    h.style.top = "300px";
-    h.style.setProperty("--x", rand(-60, 60) + "px");
-    $("fx").appendChild(h); setTimeout(function(){ h.remove(); }, 1600);
-  }
-
-  /* ================= BANNER HADIAH ================= */
-  var bannerQ = [], bannerBusy = false, bannerCur = null;
-  function queueBanner(b){
-    if (bannerCur && bannerCur.key === b.key) { bannerCur.update(b); return; }
-    for (var i = 0; i < bannerQ.length; i++) if (bannerQ[i].key === b.key) { bannerQ[i] = b; return; }
-    if (bannerQ.length > 6) bannerQ.shift();
-    bannerQ.push(b);
-    if (!bannerBusy) nextBanner();
-  }
-  function nextBanner(){
-    var b = bannerQ.shift();
-    if (!b) { bannerBusy = false; bannerCur = null; return; }
-    bannerBusy = true;
-    var box = $("banner"); box.innerHTML = "";
-    var card = el("div", "gcard");
-    var tag = el("div", "gtag"), emo = el("div", "gemoji"), who = el("div", "gwho"), dish = el("div", "gdish"), sub = el("div", "gsub");
-    card.appendChild(tag); card.appendChild(emo); card.appendChild(who); card.appendChild(dish); card.appendChild(sub);
-    box.appendChild(card);
-    var hideAt;
-    var fill = function(x){
-      tag.textContent = x.tag; emo.textContent = x.e; if (x.tier >= 2) emo.appendChild(el("div", "rays")); dish.textContent = x.dish; sub.textContent = x.sub || "";
-      who.textContent = "";
-      if (x.name) { who.appendChild(el("span", "n", x.name)); who.appendChild(document.createTextNode(" belanja")); }
-      else who.textContent = x.who || "";
-    };
-    fill(b);
-    bannerCur = {key:b.key, update:function(x){ fill(x); hideAt = Date.now() + 2600; }};
-    confetti(b.tier >= 3 ? 140 : b.tier >= 1 ? 70 : 30);
-    if (b.tier >= 3) { var rw = $("rows"); rw.classList.remove("shake"); void rw.offsetWidth; rw.classList.add("shake"); }
-    hideAt = Date.now() + (b.tier >= 3 ? 5200 : 3600);
-    var tick = setInterval(function(){
-      if (Date.now() < hideAt) return;
-      clearInterval(tick);
-      card.classList.add("out");
-      bannerCur = null;
-      setTimeout(function(){ box.innerHTML = ""; nextBanner(); }, 420);
-    }, 200);
-  }
-  function confetti(n){
-    var fx = $("fx"), cols = ["#9e2a3a","#f2c33f","#2a8a72","#fdf8ec","#f39a3d","#e86a9a"];
-    for (var i = 0; i < n; i++) {
-      var c = el("div", "confetti");
-      c.style.left = rand(0, 1080) + "px";
-      c.style.background = pick(cols);
-      c.style.setProperty("--x", rand(-200, 200) + "px");
-      c.style.setProperty("--r", rand(200, 900) + "deg");
-      c.style.setProperty("--d", rand(2, 3.6) + "s");
-      c.style.animationDelay = rand(0, .6) + "s";
-      fx.appendChild(c);
-      (function(c){ setTimeout(function(){ c.remove(); }, 4400); })(c);
-    }
-  }
-
   /* ================= PENGENDALI ACARA ================= */
   var seen = new Map();
   function isDupe(key){
@@ -600,16 +466,13 @@
     var meta = (d.meta && typeof d.meta === "object") ? d.meta : {};
 
     var dk = d.id != null ? "id:" + d.id : (meta.messageId ? "m:" + meta.messageId : (ev === "liked" ? null : ev + "|" + name + "|" + msg + "|" + (d.hasDonation || "")));
-    if (dk && ev !== "gift" && isDupe(dk)) return;
+    if (dk && isDupe(dk)) return;
 
     if (DEBUG) debugLog(d, name, msg);
 
-    if (ev === "gift" || (d.hasDonation && ev !== "liked" && ev !== "likes_update")) onGift(d, name, img, msg, meta);
-    else if (ev === "liked") onLike(name, Number(meta.likeCount) || 1);
-    else if (ev === "followed") onFollow(name, img);
-    else if (ev === "joined") { if (ADD_ON_JOIN) onChat(name, img, ""); }
-    else if (ev) return;
-    else onChat(name, img, msg);
+    if (ev === "joined") { if (ADD_ON_JOIN) onChat(name, img, ""); return; }
+    if (ev || d.hasDonation) return;
+    onChat(name, img, msg);
   }
 
   function onChat(name, img, msg){
@@ -631,75 +494,6 @@
     }
   }
 
-  function onLike(name, count){
-    addPoints(count);
-    floatHeart();
-    var g = guests.get(shortName(name).toLowerCase());
-    if (g && (!g.lastLikeBubble || Date.now() - g.lastLikeBubble > 5000)) { g.lastLikeBubble = Date.now(); bubble(g, "❤️ x" + count); }
-  }
-
-  function onFollow(name, img){
-    var g = ensureGuest(name, img);
-    if (!g) return;
-    bubble(g, "💐 Dah follow! Terima kasih");
-    addPoints(10);
-  }
-
-  var streaks = new Map();
-  function giftInfo(d, msg, meta){
-    var t = document.createElement("template"); t.innerHTML = String(d.chatmessage || "");
-    var imgAlt = ""; var im = t.content.querySelector("img[alt]"); if (im) imgAlt = im.getAttribute("alt") || "";
-    var giftName = textOf(meta.giftName) || imgAlt || msg.replace(/[x×]\s*\d+.*$/i, "").replace(/^(sent|hantar|menghantar)\s+/i, "").trim() || "Hadiah";
-    if (giftName.length > 28) giftName = giftName.slice(0, 27) + "…";
-    var q = Number(meta.tiktokGiftCount); if (!(q > 0)) { var mm = msg.match(/[x×]\s*(\d+)/i); q = mm ? Number(mm[1]) : 1; }
-    var coins = 0;
-    if (typeof d.donoValue === "number" && d.donoValue > 0) coins = Math.round(d.donoValue * 100);
-    else {
-      var hd = String(d.hasDonation || ""), cm = hd.match(/([\d,.]+)\s*coins?/i);
-      if (cm) coins = Number(cm[1].replace(/,/g, ""));
-      else { var dm = hd.match(/([\d,.]+)\s*💎/); if (dm) coins = Number(dm[1].replace(/,/g, "")) / 2; }
-    }
-    if (!(coins > 0)) coins = q;
-    return {giftName:giftName, qty:q, coins:coins};
-  }
-
-  function onGift(d, name, img, msg, meta){
-    if (!name) name = "Tetamu misteri";
-    var info = giftInfo(d, msg, meta);
-    var key = name.toLowerCase() + "|" + info.giftName.toLowerCase();
-    var now = Date.now(), s = streaks.get(key), delta = info.coins;
-    if (s && now - s.t < 8000) {
-      if (info.coins > s.coins) { delta = info.coins - s.coins; s.total = s.base + info.coins; }
-      else if (info.coins === s.coins && now - s.t < 1500) return;
-      else { s.base = s.total; delta = info.coins; s.total = s.base + info.coins; }
-    } else {
-      s = {base:0, total:info.coins, served:0};
-    }
-    s.t = now; s.qty = info.qty; s.coins = info.coins;
-    streaks.set(key, s);
-    if (streaks.size > 200) streaks.forEach(function(v, k){ if (now - v.t > 30000) streaks.delete(k); });
-
-    var tier = giftTier(s.total), dishG = GIFT_DISHES[tier];
-    var g = ensureGuest(name, img);
-    var fresh = now - s.served > 3000 || tier !== s.servedTier;
-    if (g && fresh) {
-      g.vipUntil = now + 10 * 60 * 1000;
-      if (g.el && !g.el.classList.contains("vip")) renderGuest(g, false);
-      serve(g, {e:dishG.e, n:dishG.n}, true);
-      bubble(g, "🎁 " + info.giftName + " x" + info.qty);
-    }
-    if (fresh) { s.served = now; }
-    var bigNew = tier >= 2 && tier !== s.servedTier;
-    s.servedTier = tier;
-    if (bigNew) {
-      var treat = tier >= 3 ? {e:"🍰", n:"Kek"} : {e:"🍡", n:"Kuih"};
-      setTimeout(function(){ guests.forEach(function(x){ if (x !== g) serve(x, treat, true); }); }, 800);
-    }
-    queueBanner({key:key + "|" + tier, tier:tier, tag:dishG.tag, e:dishG.e, name:name, dish:dishG.n + "!",
-      sub:info.giftName + " x" + info.qty + " · " + s.total + " koin" + (tier >= 2 ? " · Semua tetamu dapat " + (tier >= 3 ? "kek 🍰" : "kuih 🍡") : "")});
-    addPoints(delta);
-  }
-
   /* ================= DEBUG ================= */
   var dbg = [];
   function debugLog(d, name, msg){
@@ -709,7 +503,7 @@
   }
 
   /* ================= SIMPAN KEADAAN ================= */
-  var STORE = "kenduriLive:" + (SESSION || "test");
+  var STORE = "kenduriLive2:" + (SESSION || "test");
   var saveTimer = null;
   function saveSoon(){
     if (TEST && !SESSION) return;
@@ -717,8 +511,8 @@
     saveTimer = setTimeout(function(){
       saveTimer = null;
       try {
-        var list = []; guests.forEach(function(g){ list.push({n:g.name, i:g.img, s:g.seat, l:g.last, v:g.vipUntil}); });
-        localStorage.setItem(STORE, JSON.stringify({t:Date.now(), m:meriah, g:list}));
+        var list = []; guests.forEach(function(g){ list.push({n:g.name, i:g.img, s:g.seat, l:g.last}); });
+        localStorage.setItem(STORE, JSON.stringify({t:Date.now(), g:list}));
       } catch (e) {}
     }, 2000);
   }
@@ -727,10 +521,9 @@
     try {
       var raw = JSON.parse(localStorage.getItem(STORE) || "null");
       if (!raw || Date.now() - raw.t > 20 * 60 * 1000) return;
-      if (raw.m && raw.m.goal > 0) meriah = {pts:Number(raw.m.pts) || 0, lvl:Number(raw.m.lvl) || 1, goal:Number(raw.m.goal) || START_GOAL};
       (raw.g || []).forEach(function(x){
         if (typeof x.s !== "number" || x.s < 0 || x.s >= SEATS || seats[x.s]) return;
-        var g = {id:String(x.n).toLowerCase(), name:shortName(x.n), img:safeImg(x.i), seat:x.s, last:x.l || 0, vipUntil:x.v || 0, isNew:false, el:null};
+        var g = {id:String(x.n).toLowerCase(), name:shortName(x.n), img:safeImg(x.i), seat:x.s, last:x.l || 0, isNew:false, el:null};
         if (!g.name) return;
         seats[g.seat] = g; guests.set(g.id, g); renderGuest(g, false);
       });
@@ -773,7 +566,6 @@
   var FACES = ["😀","😎","🥳","🤠","😺","🐯","👳","🧕","👵","👴","🐼","🦊"];
   var CHATS = ["best gila", "lapar dah ni", "salam dari Kuching", "tahniah!!", "ada lagi ke rendang", "mantap", "hai semua", "first time sini"];
   var ORDERS = ["!order nasi minyak","!order rendang","!order teh tarik","!order kuih","!order ayam masak merah","!makan satay","!order cendol","!order pizza","!order kopi","!order dalca","!order air sirap","!order lemang"];
-  var GIFTS = [["Rose",1],["TikTok",1],["Finger Heart",5],["Doughnut",30],["Perfume",20],["Hat and Mustache",99],["Confetti",100],["Galaxy",1000]];
   function fakeAvatar(name){
     if (Math.random() < .35) return "";
     var bg = colorFor(name), f = FACES[name.length % FACES.length];
@@ -788,20 +580,13 @@
   var sim = {
     comment: function(){ var n = simName(true); handle({type:"tiktok", chatname:n, chatimg:fakeAvatar(n), chatmessage:pick(CHATS), event:false}); },
     order: function(){ var n = simName(Math.random() < .3); handle({type:"tiktok", chatname:n, chatimg:fakeAvatar(n), chatmessage:pick(ORDERS), event:false}); },
-    likes: function(n){ handle({type:"tiktok", event:"liked", chatname:simName(false), meta:{likeCount:n || Math.ceil(rand(1, 25))}}); },
-    gift: function(minC, maxC){
-      var opts = GIFTS.filter(function(x){ return x[1] >= minC && x[1] <= maxC; }), gi = pick(opts), q = gi[1] < 10 ? Math.ceil(rand(1, 5)) : 1;
-      var n = simName(Math.random() < .4);
-      handle({type:"tiktok", event:"gift", chatname:n, chatimg:fakeAvatar(n), chatmessage:"Sent " + gi[0] + " ×" + q, hasDonation:(gi[1] * q) + " coins", meta:{giftName:gi[0], tiktokGiftCount:q}});
-    },
-    follow: function(){ var n = simName(true); handle({type:"tiktok", event:"followed", chatname:n, chatimg:fakeAvatar(n), chatmessage:"followed the host"}); },
     fill: function(){ for (var i = 0; i < 14; i++) setTimeout(sim.comment, i * 250); }
   };
   var autoOn = true, autoTimer = null;
   function autoStep(){
     if (!autoOn) return;
     var r = Math.random();
-    if (r < .28) sim.comment(); else if (r < .62) sim.order(); else if (r < .84) sim.likes(); else if (r < .93) sim.gift(1, 9); else if (r < .97) sim.follow(); else sim.gift(20, 1000);
+    if (r < .4) sim.comment(); else sim.order();
     autoTimer = setTimeout(autoStep, rand(1100, 2400));
   }
   function startTest(){
@@ -810,11 +595,6 @@
     var btn = function(label, fn, cls){ var b = el("button", cls || "", label); b.onclick = fn; tp.appendChild(b); return b; };
     btn("+ Tetamu", sim.comment);
     btn("Order", sim.order);
-    btn("❤️ x50", function(){ sim.likes(50); });
-    btn("Gift kecil", function(){ sim.gift(1, 9); });
-    btn("Gift besar", function(){ sim.gift(20, 99); });
-    btn("Gift sultan", function(){ sim.gift(1000, 1000); });
-    btn("Follow", sim.follow);
     btn("Penuhkan meja", sim.fill);
     var ab = btn("Auto: ON", function(){ autoOn = !autoOn; ab.textContent = "Auto: " + (autoOn ? "ON" : "OFF"); clearTimeout(autoTimer); if (autoOn) autoStep(); }, "teal");
     setTimeout(autoStep, 800);
@@ -822,7 +602,7 @@
 
   /* ================= MULA ================= */
   restore();
-  renderBar(); updateCount();
+  updateCount();
   if (SESSION) connect(); else setConn("ok", "Mod ujian");
   if (TEST) startTest();
 })();
